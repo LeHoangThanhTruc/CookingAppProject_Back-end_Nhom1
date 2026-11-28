@@ -45,3 +45,7 @@ def get_current_user_id(
         raise _authentication_error("Access token không hợp lệ") from exc
 
     return user_id
+
+
+def optional_user_id(credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme)) -> int | None:
+    return None if credentials is None else get_current_user_id(credentials)

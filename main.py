@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from database import init_db
 
 # Import các APIRouter từ thư mục features
-from features import auth, main_screen, recipes, social, user_profile
+from features import cooking_schedules, email_change, auth, main_screen, recipes, social, user_profile
 
 load_dotenv()
 secret = os.getenv("JWT_SECRET_KEY", "").strip()
@@ -38,11 +38,12 @@ upload_directory.mkdir(parents=True, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=str(upload_directory)), name="uploads")
 
 # Đăng ký các router từ thư mục features vào app
+app.include_router(email_change.router, prefix="/api/auth/email-change", tags=["Email Change"])
 app.include_router(auth.router, prefix="/api/auth", tags=["Authentication"])
 app.include_router(main_screen.router, prefix="/api/posts", tags=["Main Screen Feed"])
 app.include_router(user_profile.router, prefix="/api/profile", tags=["User Profile"])
 app.include_router(recipes.router, prefix="/api/recipes", tags=["Recipes"])
-app.include_router(recipes.schedule_router, prefix="/api/schedules", tags=["Cooking Schedule"])
+app.include_router(cooking_schedules.router, prefix="/api/schedules", tags=["Cooking Schedule"])
 app.include_router(social.router, prefix="/api/social", tags=["Social"])
 app.include_router(social.message_router, prefix="/api/messages", tags=["Messages"])
 app.include_router(social.notification_router, prefix="/api/notifications", tags=["Notifications"])

@@ -47,6 +47,7 @@ def test_get_profile_returns_only_safe_profile_fields(client, authorization):
         "phone_number": "0901234567",
         "bio": "Yêu các món Việt",
         "avatar_url": None,
+        "newsletter_opt_in": False,
     }
     assert "password_hash" not in response.text
 

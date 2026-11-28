@@ -685,7 +685,7 @@ def test_register_without_phone_number_is_still_allowed(client):
 
 # ---------- Đăng nhập bằng tên tài khoản, email hoặc số điện thoại ----------
 
-def test_login_accepts_username_email_or_phone_in_any_format(client):
+def test_login_accepts_username_and_email_but_rejects_contact_phone(client):
     register_user(client)  # username newchef, email newchef@example.com, số điện thoại 0912345678
 
     identifiers = [
@@ -699,7 +699,8 @@ def test_login_accepts_username_email_or_phone_in_any_format(client):
     ]
     for identifier in identifiers:
         response = login(client, "matkhau123", identifier=identifier)
-        assert response.status_code == 200, identifier
+        expected = 401 if identifier in {"0912345678", "+84912345678", "091 234 5678"} else 200
+        assert response.status_code == expected, identifier
 
 
 def test_login_by_username_or_phone_still_needs_the_right_password(client):
@@ -752,15 +753,51 @@ def test_authenticated_user_can_change_email_with_password_confirmation(client):
         headers=headers,
         json={"current_password": "SaiPassword", "new_email": "changed@example.com"},
     )
-    assert wrong.status_code == 400
+    assert wrong.status_code == 410
     changed = client.post(
         "/api/auth/change-email",
         headers=headers,
         json={"current_password": "matkhau123", "new_email": "changed@example.com"},
     )
-    assert changed.status_code == 200
+    assert changed.status_code == 410
     assert client.post(
         "/api/auth/login",
-        json={"email": "changed@example.com", "password": "matkhau123"},
+        json={"email": "newchef@example.com", "password": "matkhau123"},
     ).status_code == 200
 
+
+
+def test_missing_smtp_does_not_log_otp_or_recipient(monkeypatch, capsys):
+    monkeypatch.delenv("SMTP_HOST", raising=False)
+    auth_module._deliver_otp("test-recipient@example.com", "654321")
+    output = capsys.readouterr().out
+    assert "654321" not in output
+    assert "test-recipient@example.com" not in output
+    assert "SMTP" in output
+
+
+def test_google_connection_failure_does_not_log_token(monkeypatch, capsys):
+    monkeypatch.setenv("GOOGLE_WEB_CLIENT_ID", "test-client-id")
+    def fail_request(url):
+        raise RuntimeError(url)
+    monkeypatch.setattr(auth_module, "_http_get_json", fail_request)
+    with pytest.raises(Exception) as error:
+        auth_module._verify_google_token("fake-sensitive-id-token")
+    assert error.value.status_code == 401
+    assert "fake-sensitive-id-token" not in capsys.readouterr().out
+
+
+def test_forgot_password_logging_survives_windows_console_encoding(client, sent_otps, monkeypatch):
+    import io
+    register_user(client)
+    assert request_otp(client, sent_otps) is not None
+    output = io.BytesIO()
+    console = io.TextIOWrapper(output, encoding="cp1252")
+    with monkeypatch.context() as local:
+        local.setattr(auth_module.sys, "stdout", console)
+        repeated = client.post("/api/auth/forgot-password", json={"identifier": "newchef@example.com"})
+        unknown = client.post("/api/auth/forgot-password", json={"identifier": "unknown@example.com"})
+        console.flush()
+    assert repeated.status_code == unknown.status_code == 200
+    assert repeated.json() == unknown.json()
+    assert len(sent_otps) == 1

@@ -289,6 +289,16 @@ def init_db():
         CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id, created_at DESC);
     ''')
 
+    # Additive migrations preserve existing databases.
+    if "newsletter_opt_in" not in {row["name"] for row in conn.execute("PRAGMA table_info(users)")}:
+        conn.execute("ALTER TABLE users ADD COLUMN newsletter_opt_in INTEGER NOT NULL DEFAULT 0")
+    if "category" not in {row["name"] for row in conn.execute("PRAGMA table_info(recipes)")}:
+        conn.execute("ALTER TABLE recipes ADD COLUMN category TEXT NOT NULL DEFAULT 'OTHER'")
+    schedule_columns = {row["name"] for row in conn.execute("PRAGMA table_info(cooking_schedules)")}
+    for column in ("ends_at", "meal"):
+        if column not in schedule_columns:
+            conn.execute(f"ALTER TABLE cooking_schedules ADD COLUMN {column} TEXT")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_cooking_schedule_user ON cooking_schedules(user_id,scheduled_for)")
     conn.commit()
     conn.close()
 
