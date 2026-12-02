@@ -125,7 +125,46 @@ def init_db():
             FOREIGN KEY (post_id) REFERENCES recipes(post_id) ON DELETE CASCADE
         )
     ''')
+        # 7.1. Bảng Recipe_Ingredient_Media
+    # Lưu nhiều ảnh/video minh họa phần nguyên liệu
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS recipe_ingredient_media (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            post_id INTEGER NOT NULL,
+            media_url TEXT NOT NULL,
+            media_type TEXT NOT NULL DEFAULT 'IMAGE'
+                CHECK (media_type IN ('IMAGE', 'VIDEO')),
+            sort_order INTEGER NOT NULL DEFAULT 0,
+            FOREIGN KEY (post_id)
+                REFERENCES recipes(post_id) ON DELETE CASCADE
+        )
+    ''')
 
+    # 7.2. Bảng Recipe_Step_Media
+    # Lưu nhiều ảnh/video cho từng bước thực hiện
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS recipe_step_media (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            step_id INTEGER NOT NULL,
+            media_url TEXT NOT NULL,
+            media_type TEXT NOT NULL DEFAULT 'IMAGE'
+                CHECK (media_type IN ('IMAGE', 'VIDEO')),
+            sort_order INTEGER NOT NULL DEFAULT 0,
+            FOREIGN KEY (step_id)
+                REFERENCES recipe_steps(id) ON DELETE CASCADE
+        )
+    ''')
+
+    # Index hỗ trợ truy vấn media của công thức
+    cursor.execute('''
+        CREATE INDEX IF NOT EXISTS idx_recipe_ingredient_media
+        ON recipe_ingredient_media(post_id, sort_order)
+    ''')
+
+    cursor.execute('''
+        CREATE INDEX IF NOT EXISTS idx_recipe_step_media
+        ON recipe_step_media(step_id, sort_order)
+    ''')
     # 8. Bảng Comments (Lưu nội dung bình luận của người dùng dưới các bài viết)
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS comments (
@@ -155,6 +194,27 @@ def init_db():
             FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
             FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
         )
+    ''')
+        # 9.1. Bảng Saved_Posts (Lưu danh sách bài viết của từng người dùng)
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS saved_posts (
+            user_id INTEGER NOT NULL,
+            post_id INTEGER NOT NULL,
+            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (user_id, post_id),
+            FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+            FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
+        )
+    ''')
+
+    cursor.execute('''
+        CREATE INDEX IF NOT EXISTS idx_saved_posts_user_created
+        ON saved_posts(user_id, created_at DESC)
+    ''')
+
+    cursor.execute('''
+        CREATE INDEX IF NOT EXISTS idx_saved_posts_post
+        ON saved_posts(post_id)
     ''')
     # 10. Bảng Messages (chức năng share bài viết cho bạn bè kèm tin nhắn)
     cursor.execute('''

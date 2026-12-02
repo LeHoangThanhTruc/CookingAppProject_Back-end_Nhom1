@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from database import init_db
 
 # Import các APIRouter từ thư mục features
-from features import cooking_schedules, email_change, auth, main_screen, recipes, social, user_profile
+from features import cooking_schedules, email_change, auth, main_screen, recipes, social, user_profile,social_personal_profile
 
 load_dotenv()
 secret = os.getenv("JWT_SECRET_KEY", "").strip()
@@ -47,7 +47,11 @@ app.include_router(cooking_schedules.router, prefix="/api/schedules", tags=["Coo
 app.include_router(social.router, prefix="/api/social", tags=["Social"])
 app.include_router(social.message_router, prefix="/api/messages", tags=["Messages"])
 app.include_router(social.notification_router, prefix="/api/notifications", tags=["Notifications"])
-
+app.include_router(
+    social_personal_profile.router,
+    prefix="/api/personal-profile",
+    tags=["Personal Profile"]
+)
 @app.get("/", tags=["Root"])
 def root():
     return {
