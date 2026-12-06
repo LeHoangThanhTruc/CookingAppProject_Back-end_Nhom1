@@ -59,3 +59,36 @@ def test_contact_phone_never_authenticates_or_recovers_account(client):
         assert client.post("/api/auth/forgot-password", json={"identifier": identifier}).status_code == 400
     for identifier in (body["username"], body["email"]):
         assert client.post("/api/auth/login", json={"identifier": identifier, "password": body["password"]}).status_code == 200
+
+
+
+@pytest.mark.parametrize("name", ["", "ab", "co dau cach", "tên_có_dấu", "x" * 51, "0912345678", None])
+def test_invalid_username_does_not_change_profile(client, authorization, name):
+    before = client.get("/api/profile/me", headers=authorization).json()
+    result = client.patch("/api/profile/me", headers=authorization, json={"username": name})
+    assert result.status_code == 422
+    assert client.get("/api/profile/me", headers=authorization).json() == before
+
+
+def test_username_patch_changes_only_username(client, authorization):
+    before = client.get("/api/profile/me", headers=authorization).json()
+    result = client.patch("/api/profile/me", headers=authorization, json={"username": "  panda.moi_01  "})
+    assert result.status_code == 200
+    after = result.json()
+    assert after.pop("username") == "panda.moi_01"
+    before.pop("username")
+    assert after == before
+
+
+def test_username_must_be_unique_case_insensitive(client, authorization):
+    connection = get_db()
+    try:
+        connection.execute(
+            "INSERT INTO users (id, username, email, password_hash) VALUES (2, 'DauBep', 'chef@example.com', 'x')"
+        )
+        connection.commit()
+    finally:
+        connection.close()
+    result = client.patch("/api/profile/me", headers=authorization, json={"username": "daubep"})
+    assert result.status_code == 409
+    assert client.get("/api/profile/me", headers=authorization).json()["username"] == "panda"

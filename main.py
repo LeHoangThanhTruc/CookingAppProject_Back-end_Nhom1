@@ -6,6 +6,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from database import init_db
+from features import catalog_recipes, catalog_interactions, catalog_activities, catalog_schedules
+from features import search
 
 # Import các APIRouter từ thư mục features
 from features import cooking_schedules, email_change, auth, main_screen, recipes, social, user_profile,social_personal_profile
@@ -52,6 +54,21 @@ app.include_router(
     prefix="/api/personal-profile",
     tags=["Personal Profile"]
 )
+app.include_router(
+    search.router,
+    prefix="/api/search",
+    tags=["Search"]
+)
+app.include_router(
+    catalog_recipes.router,
+    prefix="/api/catalog",
+    tags=["Catalog Recipes"]
+)
+app.include_router(catalog_interactions.router, prefix="/api/catalog", tags=["Catalog Interactions"])
+
+app.include_router(catalog_activities.router, prefix="/api/catalog")
+app.include_router(catalog_schedules.router, prefix="/api/catalog")
+
 @app.get("/", tags=["Root"])
 def root():
     return {

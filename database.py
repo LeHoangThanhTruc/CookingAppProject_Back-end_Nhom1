@@ -349,7 +349,389 @@ def init_db():
         CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id, created_at DESC);
     ''')
 
+        # =====================================================
+    # CATALOG - BINH LUAN VA PHAN UNG
+    # =====================================================
+
+    cursor.executescript('''
+
+        CREATE TABLE IF NOT EXISTS catalog_recipe_comments (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+            recipe_id INTEGER NOT NULL,
+            user_id INTEGER NOT NULL,
+            parent_id INTEGER DEFAULT NULL,
+
+            content TEXT NOT NULL DEFAULT ''
+                CHECK (length(content) <= 2000),
+
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+            UNIQUE (id, recipe_id),
+
+            FOREIGN KEY (recipe_id)
+                REFERENCES catalog_recipes(id)
+                ON DELETE CASCADE,
+
+            FOREIGN KEY (user_id)
+                REFERENCES users(id)
+                ON DELETE CASCADE,
+
+            FOREIGN KEY (parent_id, recipe_id)
+                REFERENCES catalog_recipe_comments(id, recipe_id)
+                ON DELETE CASCADE
+        );
+
+
+        CREATE TABLE IF NOT EXISTS catalog_recipe_comment_media (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+            comment_id INTEGER NOT NULL,
+            media_url TEXT NOT NULL,
+
+            media_type TEXT NOT NULL
+                CHECK (media_type IN ('IMAGE', 'VIDEO')),
+
+            sort_order INTEGER NOT NULL DEFAULT 0,
+
+            FOREIGN KEY (comment_id)
+                REFERENCES catalog_recipe_comments(id)
+                ON DELETE CASCADE
+        );
+
+
+        CREATE TABLE IF NOT EXISTS catalog_recipe_comment_reactions (
+            comment_id INTEGER NOT NULL,
+            user_id INTEGER NOT NULL,
+
+            reaction_type TEXT NOT NULL
+                CHECK (reaction_type IN ('LIKE', 'DISLIKE')),
+
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+            PRIMARY KEY (comment_id, user_id),
+
+            FOREIGN KEY (comment_id)
+                REFERENCES catalog_recipe_comments(id)
+                ON DELETE CASCADE,
+
+            FOREIGN KEY (user_id)
+                REFERENCES users(id)
+                ON DELETE CASCADE
+        );
+
+
+        CREATE TABLE IF NOT EXISTS catalog_recipe_review_reactions (
+            review_id INTEGER NOT NULL,
+            user_id INTEGER NOT NULL,
+
+            reaction_type TEXT NOT NULL
+                CHECK (reaction_type IN ('LIKE', 'DISLIKE')),
+
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+            PRIMARY KEY (review_id, user_id),
+
+            FOREIGN KEY (review_id)
+                REFERENCES catalog_recipe_reviews(id)
+                ON DELETE CASCADE,
+
+            FOREIGN KEY (user_id)
+                REFERENCES users(id)
+                ON DELETE CASCADE
+        );
+
+
+        CREATE INDEX IF NOT EXISTS idx_catalog_comments_recipe
+            ON catalog_recipe_comments(recipe_id);
+
+        CREATE INDEX IF NOT EXISTS idx_catalog_comments_parent
+            ON catalog_recipe_comments(parent_id);
+
+        CREATE INDEX IF NOT EXISTS idx_catalog_comment_media
+            ON catalog_recipe_comment_media(comment_id);
+
+        CREATE INDEX IF NOT EXISTS idx_catalog_comment_reactions_user
+            ON catalog_recipe_comment_reactions(user_id);
+
+        CREATE INDEX IF NOT EXISTS idx_catalog_review_reactions_user
+            ON catalog_recipe_review_reactions(user_id);
+
+    ''')
+    cursor.executescript("""
+    CREATE TABLE IF NOT EXISTS catalog_cooking_sessions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        schedule_date TEXT NOT NULL,
+        meal_type TEXT NOT NULL CHECK(meal_type IN ('BREAKFAST','LUNCH','AFTERNOON','SNACK')),
+        start_time TEXT, end_time TEXT,
+        CHECK ((start_time IS NULL AND end_time IS NULL) OR
+               (start_time IS NOT NULL AND end_time IS NOT NULL AND start_time < end_time)),
+        UNIQUE(user_id,schedule_date,meal_type)
+    );
+    CREATE TABLE IF NOT EXISTS catalog_cooking_session_items (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        session_id INTEGER NOT NULL REFERENCES catalog_cooking_sessions(id) ON DELETE CASCADE,
+        recipe_id INTEGER NOT NULL REFERENCES catalog_recipes(id) ON DELETE CASCADE,
+        UNIQUE(session_id,recipe_id)
+    );
+    """)
+
     # Additive migrations preserve existing databases.
+        # =====================================================
+    # CATALOG RECIPES - HE THONG CONG THUC MAC DINH
+    # Doc lap voi he thong bai viet mang xa hoi
+    # =====================================================
+
+    cursor.executescript('''
+
+        -- 1. Thong tin chinh cua cong thuc
+        CREATE TABLE IF NOT EXISTS catalog_recipes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+            title TEXT NOT NULL,
+            description TEXT NOT NULL DEFAULT '',
+            cover_image_url TEXT NOT NULL,
+
+                        category TEXT NOT NULL
+                CHECK (category IN (
+                    'VEGETARIAN',
+                    'APPETIZER',
+                    'MAIN',
+                    'SOUP',
+                    'VEGETABLE',
+                    'STARCH',
+                    'DESSERT',
+                    'BEVERAGE'
+                )),
+
+            servings INTEGER NOT NULL DEFAULT 1
+                CHECK (servings > 0),
+
+            servings_to INTEGER DEFAULT 0
+                CHECK (
+                    servings_to = 0
+                    OR servings_to >= servings
+                ),
+
+            cooking_time INTEGER NOT NULL
+                CHECK (
+                    typeof(cooking_time) = 'integer'
+                    AND cooking_time > 0
+                ),
+
+            difficulty TEXT NOT NULL DEFAULT 'Dễ'
+                CHECK (difficulty IN (
+                    'Dễ', 'Trung bình', 'Khó'
+                )),
+
+            is_active INTEGER NOT NULL DEFAULT 1
+                CHECK (is_active IN (0, 1)),
+
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+
+
+        -- 2. Danh sach nguyen lieu
+        CREATE TABLE IF NOT EXISTS catalog_recipe_ingredients (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+            recipe_id INTEGER NOT NULL,
+            ingredient_name TEXT NOT NULL,
+
+            amount REAL NOT NULL
+                CHECK (amount > 0),
+
+            unit TEXT NOT NULL,
+
+            sort_order INTEGER NOT NULL DEFAULT 0,
+
+            FOREIGN KEY (recipe_id)
+                REFERENCES catalog_recipes(id)
+                ON DELETE CASCADE
+        );
+
+
+        -- 3. Anh/video minh hoa nguyen lieu
+        CREATE TABLE IF NOT EXISTS catalog_recipe_ingredient_media (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+            recipe_id INTEGER NOT NULL,
+            media_url TEXT NOT NULL,
+
+            media_type TEXT NOT NULL DEFAULT 'IMAGE'
+                CHECK (media_type IN ('IMAGE', 'VIDEO')),
+
+            sort_order INTEGER NOT NULL DEFAULT 0,
+
+            FOREIGN KEY (recipe_id)
+                REFERENCES catalog_recipes(id)
+                ON DELETE CASCADE
+        );
+
+
+        -- 4. Cac buoc huong dan nau an
+        CREATE TABLE IF NOT EXISTS catalog_recipe_steps (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+            recipe_id INTEGER NOT NULL,
+
+            step_number INTEGER NOT NULL
+                CHECK (step_number > 0),
+
+            instruction TEXT NOT NULL,
+
+            UNIQUE (recipe_id, step_number),
+
+            FOREIGN KEY (recipe_id)
+                REFERENCES catalog_recipes(id)
+                ON DELETE CASCADE
+        );
+
+
+        -- 5. Anh/video cua tung buoc nau an
+        CREATE TABLE IF NOT EXISTS catalog_recipe_step_media (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+            step_id INTEGER NOT NULL,
+            media_url TEXT NOT NULL,
+
+            media_type TEXT NOT NULL DEFAULT 'IMAGE'
+                CHECK (media_type IN ('IMAGE', 'VIDEO')),
+
+            sort_order INTEGER NOT NULL DEFAULT 0,
+
+            FOREIGN KEY (step_id)
+                REFERENCES catalog_recipe_steps(id)
+                ON DELETE CASCADE
+        );
+
+
+        -- 6. Cong thuc yeu thich
+        CREATE TABLE IF NOT EXISTS catalog_recipe_favorites (
+            user_id INTEGER NOT NULL,
+            recipe_id INTEGER NOT NULL,
+
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+            PRIMARY KEY (user_id, recipe_id),
+
+            FOREIGN KEY (user_id)
+                REFERENCES users(id)
+                ON DELETE CASCADE,
+
+            FOREIGN KEY (recipe_id)
+                REFERENCES catalog_recipes(id)
+                ON DELETE CASCADE
+        );
+
+
+        -- 7. Cong thuc da luu
+        CREATE TABLE IF NOT EXISTS catalog_recipe_saved (
+            user_id INTEGER NOT NULL,
+            recipe_id INTEGER NOT NULL,
+
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+            PRIMARY KEY (user_id, recipe_id),
+
+            FOREIGN KEY (user_id)
+                REFERENCES users(id)
+                ON DELETE CASCADE,
+
+            FOREIGN KEY (recipe_id)
+                REFERENCES catalog_recipes(id)
+                ON DELETE CASCADE
+        );
+
+
+        -- 8. Danh gia sao va binh luan
+        CREATE TABLE IF NOT EXISTS catalog_recipe_reviews (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+            recipe_id INTEGER NOT NULL,
+            user_id INTEGER NOT NULL,
+
+            rating INTEGER NOT NULL
+                CHECK (rating BETWEEN 1 AND 5),
+
+            content TEXT NOT NULL DEFAULT ''
+                CHECK (length(content) <= 2000),
+
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+            UNIQUE (recipe_id, user_id),
+
+            FOREIGN KEY (recipe_id)
+                REFERENCES catalog_recipes(id)
+                ON DELETE CASCADE,
+
+            FOREIGN KEY (user_id)
+                REFERENCES users(id)
+                ON DELETE CASCADE
+        );
+
+
+        -- 9. Anh/video dinh kem danh gia
+        CREATE TABLE IF NOT EXISTS catalog_recipe_review_media (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+            review_id INTEGER NOT NULL,
+            media_url TEXT NOT NULL,
+
+            media_type TEXT NOT NULL DEFAULT 'IMAGE'
+                CHECK (media_type IN ('IMAGE', 'VIDEO')),
+
+            sort_order INTEGER NOT NULL DEFAULT 0,
+
+            FOREIGN KEY (review_id)
+                REFERENCES catalog_recipe_reviews(id)
+                ON DELETE CASCADE
+        );
+
+
+        -- INDEX: Toi uu truy van
+
+        CREATE INDEX IF NOT EXISTS idx_catalog_recipes_title
+            ON catalog_recipes(title);
+
+        CREATE INDEX IF NOT EXISTS idx_catalog_recipes_filter
+            ON catalog_recipes(
+                is_active, category, difficulty, cooking_time
+            );
+
+        CREATE INDEX IF NOT EXISTS idx_catalog_ingredients_recipe
+            ON catalog_recipe_ingredients(recipe_id);
+
+        CREATE INDEX IF NOT EXISTS idx_catalog_ingredient_media
+            ON catalog_recipe_ingredient_media(recipe_id);
+
+        CREATE INDEX IF NOT EXISTS idx_catalog_step_media
+            ON catalog_recipe_step_media(step_id);
+
+        CREATE INDEX IF NOT EXISTS idx_catalog_favorites_recipe
+            ON catalog_recipe_favorites(recipe_id);
+
+        CREATE INDEX IF NOT EXISTS idx_catalog_saved_recipe
+            ON catalog_recipe_saved(recipe_id);
+
+        CREATE INDEX IF NOT EXISTS idx_catalog_reviews_recipe
+            ON catalog_recipe_reviews(recipe_id);
+
+        CREATE INDEX IF NOT EXISTS idx_catalog_reviews_user
+            ON catalog_recipe_reviews(user_id);
+
+        CREATE INDEX IF NOT EXISTS idx_catalog_review_media
+            ON catalog_recipe_review_media(review_id);
+
+    ''')
+
+    # =====================================================
+    # KET THUC CATALOG RECIPES
+    # =====================================================
     if "newsletter_opt_in" not in {row["name"] for row in conn.execute("PRAGMA table_info(users)")}:
         conn.execute("ALTER TABLE users ADD COLUMN newsletter_opt_in INTEGER NOT NULL DEFAULT 0")
     if "category" not in {row["name"] for row in conn.execute("PRAGMA table_info(recipes)")}:

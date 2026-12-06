@@ -962,6 +962,7 @@ def _build_post_data(
 
             u.id,
             u.full_name,
+            u.username,
             u.avatar_url,
 
             EXISTS(
@@ -1002,6 +1003,7 @@ def _build_post_data(
         share_count,
         u_id,
         u_name,
+        u_username,
         u_avatar,
         is_liked,
         is_saved
@@ -1022,6 +1024,7 @@ def _build_post_data(
         "author": {
             "user_id": u_id,
             "full_name": u_name,
+            "username": u_username,
             "avatar_url": u_avatar
         }
     }
@@ -1067,6 +1070,7 @@ def get_main_feed(
 
                    u.id as user_id,
                    u.full_name,
+                   u.username,
                    u.avatar_url,
 
                    (SELECT 1
@@ -1170,6 +1174,7 @@ def get_main_feed(
                 privacy,
                 user_id,
                 full_name,
+                username,
                 avatar_url,
                 is_liked,
                 is_saved,
@@ -1191,6 +1196,7 @@ def get_main_feed(
                 "author": {
                     "user_id": user_id,
                     "full_name": full_name,
+                    "username": username,
                     "avatar_url": avatar_url
                 }
             }
@@ -1638,7 +1644,7 @@ def get_post_comments(post_id: int, current_user_id: int = Depends(get_current_u
         # Lấy cột like/dislike tính sẵn + Lọc điều kiện (media_id IS NULL OR media_id = 0)
         cursor.execute("""
             SELECT c.id, c.parent_id, c.content, c.media_url, c.media_type, c.created_at, 
-                   u.id as user_id, u.full_name, u.avatar_url,
+                   u.id as user_id, u.full_name, u.username, u.avatar_url,
                    c.like_count_com_post_chung,
                    c.dislike_count_com_post_chung,
                    (SELECT reaction_type FROM comment_reactions WHERE comment_id = c.id AND user_id = ?) as my_reaction
@@ -1654,7 +1660,7 @@ def get_post_comments(post_id: int, current_user_id: int = Depends(get_current_u
         root_cmts = []
 
         for r in rows:
-            c_id, p_id, content, m_url, m_type, created_at, u_id, full_name, avatar_url, likes, dislikes, my_react = r
+            c_id, p_id, content, m_url, m_type, created_at, u_id, full_name, username, avatar_url, likes, dislikes, my_react = r
             
             # Tự động nhận diện media_type nếu rỗng
             final_m_type = m_type
@@ -1668,7 +1674,7 @@ def get_post_comments(post_id: int, current_user_id: int = Depends(get_current_u
                 "media_url": m_url,
                 "media_type": final_m_type,
                 "created_at": created_at,
-                "author": {"user_id": u_id, "full_name": full_name, "avatar_url": avatar_url},
+                "author": {"user_id": u_id, "full_name": full_name, "username": username, "avatar_url": avatar_url},
                 "like_count": likes if likes else 0,
                 "dislike_count": dislikes if dislikes else 0,
                 "my_reaction": my_react if my_react else "NONE",
@@ -1906,7 +1912,7 @@ def get_media_comments(media_id: int, current_user_id: int = Depends(get_current
     try:
         cursor.execute("""
             SELECT c.id, c.parent_id, c.content, c.media_url, c.media_type, c.created_at, 
-                   u.id as user_id, u.full_name, u.avatar_url
+                   u.id as user_id, u.full_name, u.username, u.avatar_url
             FROM comments c
             JOIN users u ON c.user_id = u.id
             WHERE c.media_id = ?
@@ -1918,7 +1924,7 @@ def get_media_comments(media_id: int, current_user_id: int = Depends(get_current
         root_cmts = []
 
         for r in rows:
-            c_id, p_id, content, m_url, m_type, created_at, u_id, full_name, avatar_url = r
+            c_id, p_id, content, m_url, m_type, created_at, u_id, full_name, username, avatar_url = r
             
             # Lấy thống kê Like / Dislike / Reaction của user hiện tại
             cursor.execute("SELECT COUNT(*) FROM comment_reactions WHERE comment_id = ? AND reaction_type = 'LIKE'", (c_id,))
@@ -1936,7 +1942,7 @@ def get_media_comments(media_id: int, current_user_id: int = Depends(get_current
                 "media_url": m_url,
                 "media_type": m_type,
                 "created_at": created_at,
-                "author": {"user_id": u_id, "full_name": full_name, "avatar_url": avatar_url},
+                "author": {"user_id": u_id, "full_name": full_name, "username": username, "avatar_url": avatar_url},
                 "like_count": likes,
                 "dislike_count": dislikes,
                 "my_reaction": my_react,
@@ -2271,7 +2277,7 @@ def get_user_friends(user_id: int, current_user_id: int = Depends(get_current_us
     cursor = conn.cursor()
     try:
         cursor.execute("""
-            SELECT u.id, u.full_name, u.avatar_url
+            SELECT u.id, u.full_name, u.username, u.avatar_url
             FROM users u
             WHERE u.id IN (
                 SELECT friend_id FROM friendships WHERE user_id = ? AND status = 'ACCEPTED'
@@ -2281,7 +2287,7 @@ def get_user_friends(user_id: int, current_user_id: int = Depends(get_current_us
         """, (user_id, user_id))
         
         rows = cursor.fetchall()
-        friends = [{"user_id": r[0], "full_name": r[1], "avatar_url": r[2]} for r in rows]
+        friends = [{"user_id": r[0], "full_name": r[1], "username": r[2], "avatar_url": r[3]} for r in rows]
         return {"status": "success", "friends": friends}
     finally:
         conn.close()
@@ -2291,13 +2297,14 @@ def get_user_profile(user_id: int, current_user_id: int = Depends(get_current_us
     conn = get_db()
     cursor = conn.cursor()
     try:
-        cursor.execute("SELECT id, full_name, avatar_url FROM users WHERE id = ?", (user_id,))
+        cursor.execute("SELECT id, full_name, avatar_url, username FROM users WHERE id = ?", (user_id,))
         row = cursor.fetchone()
         if not row:
             raise HTTPException(status_code=404, detail="User không tìm thấy")
         return {
             "user_id": row[0],
             "full_name": row[1],
+            "username": row[3],
             "avatar_url": row[2]
         }
     except HTTPException:

@@ -21,6 +21,7 @@ router = APIRouter()
 MAX_AVATAR_BYTES = 5 * 1024 * 1024
 MAX_AVATAR_PIXELS = 20_000_000
 PHONE_PATTERN = re.compile(r"^\+?[0-9]{8,15}$")
+USERNAME_PATTERN = re.compile(r"^[A-Za-z0-9_.]{3,50}$")
 ALLOWED_IMAGE_TYPES = {
     "image/jpeg": ("JPEG", ".jpg"),
     "image/jpg": ("JPEG", ".jpg"),
@@ -44,6 +45,7 @@ class UpdateMyProfileRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     full_name: Optional[str] = None
+    username: Optional[str] = None
     phone_number: Optional[str] = None
     bio: Optional[str] = None
 
@@ -57,6 +59,18 @@ class UpdateMyProfileRequest(BaseModel):
             raise ValueError("Họ và tên không được để trống")
         if not 3 <= len(normalized) <= 30:
             raise ValueError("Tên hiển thị phải từ 3 đến 30 ký tự")
+        return normalized
+
+    @field_validator("username")
+    @classmethod
+    def validate_username(cls, value: Optional[str]) -> str:
+        if value is None:
+            raise ValueError("Tên hiển thị không được để trống")
+        normalized = value.strip()
+        if not USERNAME_PATTERN.fullmatch(normalized):
+            raise ValueError("Tên hiển thị phải dài 3-50 ký tự, chỉ gồm chữ không dấu, số, dấu gạch dưới và dấu chấm")
+        if PHONE_PATTERN.fullmatch(normalized):
+            raise ValueError("Tên hiển thị không được chỉ gồm số (dễ nhầm với số điện thoại)")
         return normalized
 
     @field_validator("phone_number")
@@ -212,6 +226,11 @@ def update_my_profile(
             ).fetchall()
             if any(phone_identity(row["phone_number"]) == wanted for row in existing):
                 raise HTTPException(409, "Số điện thoại đã được sử dụng")
+        new_username = updates.get("username")
+        if new_username and connection.execute(
+            "SELECT 1 FROM users WHERE id<>? AND lower(username)=?", (user_id, new_username.lower())
+        ).fetchone():
+            raise HTTPException(409, "Tên hiển thị đã được sử dụng")
         assignments = ", ".join(f"{field} = ?" for field in updates)
         values = [*updates.values(), user_id]
         connection.execute(
