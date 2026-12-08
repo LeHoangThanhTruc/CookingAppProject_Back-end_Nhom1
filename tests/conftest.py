@@ -81,3 +81,9 @@ def access_token():
 @pytest.fixture
 def authorization(access_token):
     return {"Authorization": f"Bearer {access_token}"}
+
+
+def future_schedule(recipe_id):
+    start = datetime.now(timezone.utc).replace(microsecond=0) + timedelta(days=2)
+    return {"recipe_id": recipe_id, "scheduled_for": start.isoformat(),
+            "ends_at": (start + timedelta(hours=1)).isoformat(), "meal": "LUNCH"}

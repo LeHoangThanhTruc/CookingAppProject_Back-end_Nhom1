@@ -1,3 +1,4 @@
+from conftest import future_schedule
 def _register_and_login(client, email="friend@example.com", username="friend"):
     response = client.post(
         "/api/auth/register",
@@ -88,7 +89,7 @@ def test_recipe_lifecycle_and_personal_lists(client, authorization):
     assert client.post(
         "/api/schedules",
         headers=authorization,
-        json={"recipe_id": recipe_id, "scheduled_for": "2026-11-11T18:00:00"},
+        json=future_schedule(recipe_id),
     ).status_code == 201
     assert len(client.get("/api/recipes/favorites/me", headers=authorization).json()) == 1
     assert len(client.get("/api/recipes/saved/me", headers=authorization).json()) == 1

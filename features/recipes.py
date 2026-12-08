@@ -7,13 +7,11 @@ from uuid import uuid4
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
 from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel, Field, field_validator
-from datetime import datetime
 
 from database import get_db
-from security import get_current_user_id
+from security import get_current_user_id, optional_user_id
 
 router = APIRouter()
-schedule_router = APIRouter()
 MAX_RECIPE_IMAGE_BYTES = 8 * 1024 * 1024
 RECIPE_IMAGE_TYPES = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp"}
 
@@ -39,6 +37,7 @@ class RecipeInput(BaseModel):
     cooking_time: int | None = Field(default=None, gt=0)
     difficulty: Literal["Dễ", "Trung bình", "Khó"] = "Dễ"
     privacy: Literal["PUBLIC", "FRIENDS", "ONLY_ME"] = "PUBLIC"
+    category: Literal["MAIN", "DESSERT", "OTHER"] = "OTHER"
     ingredients: list[IngredientInput] = Field(min_length=1)
     steps: list[StepInput] = Field(min_length=1)
 
@@ -47,21 +46,6 @@ class ReviewInput(BaseModel):
     rating: int = Field(ge=1, le=5)
     content: str | None = Field(default=None, max_length=2000)
     media_url: str | None = Field(default=None, max_length=1000)
-
-
-class ScheduleInput(BaseModel):
-    recipe_id: int
-    scheduled_for: str = Field(min_length=1, max_length=40)
-    note: str | None = Field(default=None, max_length=500)
-
-    @field_validator("scheduled_for")
-    @classmethod
-    def validate_scheduled_for(cls, value: str) -> str:
-        try:
-            datetime.fromisoformat(value)
-        except ValueError as error:
-            raise ValueError("scheduled_for phải theo định dạng ISO 8601") from error
-        return value
 
 
 @router.post("/upload")
@@ -102,6 +86,25 @@ def _require_recipe(connection: sqlite3.Connection, recipe_id: int):
     return row
 
 
+def _can_view(connection, row, user_id):
+    if row["privacy"] == "PUBLIC" or row["user_id"] == user_id:
+        return True
+    if row["privacy"] != "FRIENDS" or user_id is None:
+        return False
+    return connection.execute(
+        "SELECT 1 FROM friendships WHERE status='ACCEPTED' AND "
+        "((user_id=? AND friend_id=?) OR (user_id=? AND friend_id=?))",
+        (user_id, row["user_id"], row["user_id"], user_id),
+    ).fetchone() is not None
+
+
+def _require_visible(connection, recipe_id, user_id):
+    row = _require_recipe(connection, recipe_id)
+    if not _can_view(connection, row, user_id):
+        raise HTTPException(403, "Bạn không có quyền xem công thức này")
+    return row
+
+
 def _recipe_detail(connection: sqlite3.Connection, recipe_id: int) -> dict:
     row = _require_recipe(connection, recipe_id)
     ingredients = connection.execute(
@@ -115,7 +118,13 @@ def _recipe_detail(connection: sqlite3.Connection, recipe_id: int) -> dict:
     owner = connection.execute(
         "SELECT username, full_name, avatar_url FROM users WHERE id=?", (row["user_id"],)
     ).fetchone()
+    rating = connection.execute("SELECT AVG(rating) AS average, COUNT(*) AS total FROM recipe_reviews WHERE recipe_id=?", (recipe_id,)).fetchone()
     return {
+        "available": True,
+        "category": row["category"],
+        "average_rating": rating["average"],
+        "review_count": rating["total"],
+        "is_quick": row["cooking_time"] is not None and row["cooking_time"] <= 30,
         "id": recipe_id,
         "user_id": row["user_id"],
         "author": dict(owner),
@@ -155,8 +164,8 @@ def create_recipe(data: RecipeInput, user_id: int = Depends(get_current_user_id)
         )
         recipe_id = cursor.lastrowid
         connection.execute(
-            "INSERT INTO recipes(post_id, recipe_title, cover_image_url, servings, cooking_time, difficulty) VALUES(?,?,?,?,?,?)",
-            (recipe_id, data.title.strip(), data.cover_image_url, data.servings, data.cooking_time, data.difficulty),
+            "INSERT INTO recipes(post_id, recipe_title, cover_image_url, servings, cooking_time, difficulty, category) VALUES(?,?,?,?,?,?,?)",
+            (recipe_id, data.title.strip(), data.cover_image_url, data.servings, data.cooking_time, data.difficulty, data.category),
         )
         _replace_children(connection, recipe_id, data)
         connection.commit()
@@ -176,6 +185,8 @@ def list_recipes(
     min_rating: int | None = Query(default=None, ge=1, le=5),
     max_time: int | None = Query(default=None, gt=0, le=1440),
     limit: int = Query(30, ge=1, le=100),
+    category: Literal["MAIN", "DESSERT", "OTHER"] | None = None,
+    quick: bool = False,
 ):
     connection = get_db()
     try:
@@ -185,6 +196,11 @@ def list_recipes(
             clauses.append("(lower(r.recipe_title) LIKE ? OR lower(COALESCE(p.caption,'')) LIKE ?)")
             needle = f"%{q.strip().lower()}%"
             values.extend([needle, needle])
+        if category:
+            clauses.append("r.category=?")
+            values.append(category)
+        if quick:
+            clauses.append("r.cooking_time<=30")
         if difficulty:
             clauses.append("r.difficulty=?")
             values.append(difficulty)
@@ -207,13 +223,15 @@ def list_recipes(
 
 
 @router.get("/favorites/me")
-def favorite_recipes(user_id: int = Depends(get_current_user_id)):
-    return _personal_recipes("favorites", user_id)
+def favorite_recipes(user_id: int = Depends(get_current_user_id), q: str | None = None,
+                     category: Literal["MAIN", "DESSERT", "OTHER"] | None = None, quick: bool = False):
+    return _personal_recipes("favorites", user_id, q, category, quick)
 
 
 @router.get("/saved/me")
-def saved_recipes(user_id: int = Depends(get_current_user_id)):
-    return _personal_recipes("saved_recipes", user_id)
+def saved_recipes(user_id: int = Depends(get_current_user_id), q: str | None = None,
+                  category: Literal["MAIN", "DESSERT", "OTHER"] | None = None, quick: bool = False):
+    return _personal_recipes("saved_recipes", user_id, q, category, quick)
 
 
 @router.get("/reviews/me")
@@ -232,13 +250,28 @@ def my_reviews(user_id: int = Depends(get_current_user_id)):
         connection.close()
 
 
-def _personal_recipes(table: str, user_id: int):
+def _personal_recipes(table: str, user_id: int, q=None, category=None, quick=False):
     connection = get_db()
     try:
         rows = connection.execute(
             f"SELECT recipe_id FROM {table} WHERE user_id=? ORDER BY created_at DESC", (user_id,)
         ).fetchall()
-        return [_recipe_detail(connection, row["recipe_id"]) for row in rows]
+        result = []
+        for item in rows:
+            row = _require_recipe(connection, item["recipe_id"])
+            if not _can_view(connection, row, user_id):
+                if not q and not category and not quick:
+                    result.append({"id": item["recipe_id"], "available": False, "title": "Công thức không còn khả dụng"})
+                continue
+            detail = _recipe_detail(connection, item["recipe_id"])
+            if q and q.strip().casefold() not in detail["title"].casefold():
+                continue
+            if category and detail["category"] != category:
+                continue
+            if quick and not detail["is_quick"]:
+                continue
+            result.append(detail)
+        return result
     finally:
         connection.close()
 
@@ -247,10 +280,8 @@ def _personal_recipes(table: str, user_id: int):
 def get_recipe(recipe_id: int, user_id: int = Depends(get_current_user_id)):
     connection = get_db()
     try:
-        recipe = _recipe_detail(connection, recipe_id)
-        if recipe["privacy"] != "PUBLIC" and recipe["user_id"] != user_id:
-            raise HTTPException(403, "Bạn không có quyền xem công thức này")
-        return recipe
+        _require_visible(connection, recipe_id, user_id)
+        return _recipe_detail(connection, recipe_id)
     finally:
         connection.close()
 
@@ -264,8 +295,8 @@ def update_recipe(recipe_id: int, data: RecipeInput, user_id: int = Depends(get_
             raise HTTPException(403, "Bạn không có quyền sửa công thức này")
         connection.execute("UPDATE posts SET caption=?, privacy=? WHERE id=?", (data.caption, data.privacy, recipe_id))
         connection.execute(
-            "UPDATE recipes SET recipe_title=?, cover_image_url=?, servings=?, cooking_time=?, difficulty=? WHERE post_id=?",
-            (data.title.strip(), data.cover_image_url, data.servings, data.cooking_time, data.difficulty, recipe_id),
+            "UPDATE recipes SET recipe_title=?, cover_image_url=?, servings=?, cooking_time=?, difficulty=?,category=? WHERE post_id=?",
+            (data.title.strip(), data.cover_image_url, data.servings, data.cooking_time, data.difficulty, data.category if "category" in data.model_fields_set else row["category"], recipe_id),
         )
         _replace_children(connection, recipe_id, data)
         connection.commit()
@@ -295,6 +326,7 @@ def _toggle(table: str, recipe_id: int, user_id: int):
         if existing:
             connection.execute(f"DELETE FROM {table} WHERE user_id=? AND recipe_id=?", (user_id, recipe_id))
         else:
+            _require_visible(connection, recipe_id, user_id)
             connection.execute(f"INSERT INTO {table}(user_id, recipe_id) VALUES(?,?)", (user_id, recipe_id))
         connection.commit()
         return {"active": not bool(existing)}
@@ -316,7 +348,7 @@ def toggle_saved(recipe_id: int, user_id: int = Depends(get_current_user_id)):
 def upsert_review(recipe_id: int, data: ReviewInput, user_id: int = Depends(get_current_user_id)):
     connection = get_db()
     try:
-        _require_recipe(connection, recipe_id)
+        _require_visible(connection, recipe_id, user_id)
         connection.execute(
             "INSERT INTO recipe_reviews(recipe_id,user_id,rating,content) VALUES(?,?,?,?) ON CONFLICT(recipe_id,user_id) DO UPDATE SET rating=excluded.rating, content=excluded.content, updated_at=CURRENT_TIMESTAMP",
             (recipe_id, user_id, data.rating, data.content),
@@ -337,57 +369,14 @@ def upsert_review(recipe_id: int, data: ReviewInput, user_id: int = Depends(get_
 
 
 @router.get("/{recipe_id}/reviews")
-def list_reviews(recipe_id: int):
+def list_reviews(recipe_id: int, user_id: int | None = Depends(optional_user_id)):
     connection = get_db()
     try:
-        _require_recipe(connection, recipe_id)
+        _require_visible(connection, recipe_id, user_id)
         rows = connection.execute(
             "SELECT rr.id, rr.user_id, u.username, rr.rating, rr.content, rrm.media_url, rr.created_at FROM recipe_reviews rr JOIN users u ON u.id=rr.user_id LEFT JOIN recipe_review_media rrm ON rrm.review_id=rr.id WHERE rr.recipe_id=? ORDER BY rr.created_at DESC",
             (recipe_id,),
         ).fetchall()
         return [dict(row) for row in rows]
-    finally:
-        connection.close()
-
-
-@schedule_router.post("", status_code=201)
-def create_schedule(data: ScheduleInput, user_id: int = Depends(get_current_user_id)):
-    connection = get_db()
-    try:
-        _require_recipe(connection, data.recipe_id)
-        cursor = connection.execute(
-            "INSERT INTO cooking_schedules(user_id,recipe_id,scheduled_for,note) VALUES(?,?,?,?)",
-            (user_id, data.recipe_id, data.scheduled_for, data.note),
-        )
-        connection.commit()
-        return {"id": cursor.lastrowid, "user_id": user_id, **data.model_dump()}
-    finally:
-        connection.close()
-
-
-@schedule_router.get("")
-def list_schedules(user_id: int = Depends(get_current_user_id)):
-    connection = get_db()
-    try:
-        rows = connection.execute(
-            "SELECT cs.*, r.recipe_title AS title FROM cooking_schedules cs JOIN recipes r ON r.post_id=cs.recipe_id WHERE cs.user_id=? ORDER BY cs.scheduled_for",
-            (user_id,),
-        ).fetchall()
-        return [dict(row) for row in rows]
-    finally:
-        connection.close()
-
-
-@schedule_router.delete("/{schedule_id}", status_code=204)
-def delete_schedule(schedule_id: int, user_id: int = Depends(get_current_user_id)):
-    connection = get_db()
-    try:
-        cursor = connection.execute(
-            "DELETE FROM cooking_schedules WHERE id=? AND user_id=?",
-            (schedule_id, user_id),
-        )
-        if cursor.rowcount == 0:
-            raise HTTPException(404, "Không tìm thấy lịch nấu")
-        connection.commit()
     finally:
         connection.close()

@@ -33,10 +33,10 @@ def search_users(q: str = "", limit: int = Query(30, ge=1, le=100), user_id: int
             """
             SELECT id, username, full_name, avatar_url
             FROM users
-            WHERE id<>? AND (lower(username) LIKE ? OR lower(COALESCE(full_name,'')) LIKE ?)
+            WHERE id<>? AND lower(username) LIKE ?
             ORDER BY username LIMIT ?
             """,
-            (user_id, needle, needle, limit),
+            (user_id, needle, limit),
         ).fetchall()
         return [dict(row) for row in rows]
     finally:

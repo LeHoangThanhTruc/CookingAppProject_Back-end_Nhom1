@@ -1,0 +1,1680 @@
+[
+    {
+        "id": 1,
+        "title": "Đậu hũ sốt cà chua",
+        "description": "Món chay thanh đạm với đậu hũ mềm và nước sốt cà chua đậm vị.",
+        "category": "VEGETARIAN",
+        "difficulty": "Dễ",
+        "cooking_time": 20,
+        "servings": 2,
+        "servings_to": 3,
+        "cover": "media/mon_001/Dau_hu_sot_ca_chua.jpg",
+        "ingredients": [
+            {
+                "name": "Đậu hũ",
+                "amount": 300,
+                "unit": "gram"
+            },
+            {
+                "name": "Cà chua",
+                "amount": 200,
+                "unit": "gram"
+            },
+            {
+                "name": "Dầu ăn",
+                "amount": 2,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Muối",
+                "amount": 0.5,
+                "unit": "muỗng cà phê"
+            }
+        ],
+        "ingredient_media": [
+            {
+                "file": "media/mon_001/Nguyen_lieu.jpg",
+                "type": "IMAGE"
+            }
+        ],
+        "steps": [
+            {
+                "instruction": "Rửa sạch cà chua và cắt nhỏ. Cắt đậu hũ thành miếng vừa ăn.",
+                "media": [
+                    {
+                        "file": "media/mon_001/Buoc1.jpg",
+                        "type": "IMAGE"
+                    }
+                ]
+            },
+            {
+                "instruction": "Chiên đậu hũ đến khi vàng đều các mặt.",
+                "media": [
+                    {
+                        "file": "media/mon_001/Buoc2.jpg",
+                        "type": "IMAGE"
+                    }
+                ]
+            },
+            {
+                "instruction": "Xào cà chua với dầu ăn và muối đến khi mềm, thêm một ít nước để tạo sốt.",
+                "media": [
+                    {
+                        "file": "media/mon_001/Buoc3.jpg",
+                        "type": "IMAGE"
+                    }
+                ]
+            },
+            {
+                "instruction": "Cho đậu hũ vào sốt cà chua, đun nhỏ lửa khoảng 5 phút rồi thưởng thức.",
+                "media": [
+                    {
+                        "file": "media/mon_001/Buoc4.jpg",
+                        "type": "IMAGE"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "Thịt kho tiêu",
+        "description": "Thịt heo kho đậm đà, thơm mùi tiêu, thích hợp ăn cùng cơm nóng.",
+        "category": "MAIN",
+        "difficulty": "Trung bình",
+        "cooking_time": 45,
+        "servings": 3,
+        "servings_to": 4,
+        "cover": "media/mon_002/Thit_kho_tieu.jpg",
+        "ingredients": [
+            {
+                "name": "Thịt ba chỉ",
+                "amount": 500,
+                "unit": "gram"
+            },
+            {
+                "name": "Nước mắm",
+                "amount": 3,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Đường",
+                "amount": 1,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Tiêu",
+                "amount": 1,
+                "unit": "muỗng cà phê"
+            },
+            {
+                "name": "Hành tím",
+                "amount": 2,
+                "unit": "củ"
+            }
+        ],
+        "ingredient_media": [],
+        "steps": [
+            {
+                "instruction": "Sơ chế thịt ba chỉ và cắt thành miếng vừa ăn.",
+                "media": []
+            },
+            {
+                "instruction": "Ướp thịt với nước mắm, đường, tiêu và hành tím trong khoảng 15 phút.",
+                "media": []
+            },
+            {
+                "instruction": "Đảo thịt trên bếp đến khi săn lại, sau đó thêm nước.",
+                "media": []
+            },
+            {
+                "instruction": "Kho nhỏ lửa đến khi thịt chín mềm và nước kho sánh lại.",
+                "media": []
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "Bò kho",
+        "description": "Món bò hầm mềm với cà rốt và gia vị thơm, dùng cùng bánh mì hoặc hủ tiếu.",
+        "category": "MAIN",
+        "difficulty": "Khó",
+        "cooking_time": 90,
+        "servings": 4,
+        "servings_to": 5,
+        "cover": "media/mon_003/Bo_kho.jpg",
+        "ingredients": [
+            {
+                "name": "Thịt bò",
+                "amount": 600,
+                "unit": "gram"
+            },
+            {
+                "name": "Cà rốt",
+                "amount": 300,
+                "unit": "gram"
+            },
+            {
+                "name": "Sả",
+                "amount": 3,
+                "unit": "cây"
+            },
+            {
+                "name": "Gia vị bò kho",
+                "amount": 2,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Nước",
+                "amount": 1000,
+                "unit": "ml"
+            }
+        ],
+        "ingredient_media": [],
+        "steps": [
+            {
+                "instruction": "Sơ chế thịt bò, cà rốt và sả.",
+                "media": []
+            },
+            {
+                "instruction": "Ướp thịt bò với gia vị bò kho trong khoảng 20 phút.",
+                "media": []
+            },
+            {
+                "instruction": "Xào thịt bò với sả đến khi thịt săn lại.",
+                "media": []
+            },
+            {
+                "instruction": "Thêm nước và hầm thịt bò trên lửa nhỏ đến khi mềm.",
+                "media": []
+            },
+            {
+                "instruction": "Thêm cà rốt, tiếp tục nấu đến khi cà rốt chín mềm và nêm nếm lại.",
+                "media": []
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "Củ quả kho thập cẩm",
+        "description": "Củ Quả Kho Thập Cẩm là món kho thanh đạm, đậm đà hương vị, thích hợp cho cả thực đơn chay lẫn bữa cơm gia đình hằng ngày. Món ăn kết hợp đa dạng các loại rau củ tươi ngon, vị chua ngọt dịu của thơm cùng đậu hũ chiên vàng béo bùi. Tất cả được kho thấm đẫm trong phần nước sốt nâu cánh gián sánh nhẹ, dậy mùi thơm đặc trưng của sả, hành tím phi và tiêu xay.",
+        "category": "VEGETARIAN",
+        "difficulty": "Dễ",
+        "cooking_time": 30,
+        "servings": 3,
+        "servings_to": 4,
+        "cover": "media/mon_004/4_cu_qua_kho_thap_cam.jpg",
+        "ingredients": [
+            {
+                "name": "Cà rốt",
+                "amount": 1.0,
+                "unit": "củ"
+            },
+            {
+                "name": "Su su",
+                "amount": 1.0,
+                "unit": "trái"
+            },
+            {
+                "name": "Đậu bắp",
+                "amount": 250.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Đậu que",
+                "amount": 100.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Cà tím",
+                "amount": 1.0,
+                "unit": "quả"
+            },
+            {
+                "name": "Thơm (dứa)",
+                "amount": 0.5,
+                "unit": "quả"
+            },
+            {
+                "name": "Nấm rơm",
+                "amount": 200.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Đậu hũ (đã chiên sơ/đậu hũ hành)",
+                "amount": 3.0,
+                "unit": "miếng"
+            },
+            {
+                "name": "Sả",
+                "amount": 3.0,
+                "unit": "cây"
+            },
+            {
+                "name": "Hành tím",
+                "amount": 20.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Nước tương",
+                "amount": 150.0,
+                "unit": "ml"
+            },
+            {
+                "name": "Đường",
+                "amount": 3.5,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Hạt nêm chay",
+                "amount": 1.0,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Muối",
+                "amount": 1.0,
+                "unit": "muỗng cà phê"
+            },
+            {
+                "name": "Tiêu xay",
+                "amount": 1.0,
+                "unit": "muỗng cà phê"
+            },
+            {
+                "name": "Dầu ăn",
+                "amount": 1,
+                "unit": "phần"
+            },
+            {
+                "name": "Nước lọc",
+                "amount": 1.5,
+                "unit": "chén"
+            },
+            {
+                "name": "Ngò rí (rau mùi)",
+                "amount": 1.0,
+                "unit": "ít để trang trí"
+            }
+        ],
+        "ingredient_media": [
+            {
+                "file": "media/mon_004/4_nguyen_lieu.png",
+                "type": "IMAGE"
+            }
+        ],
+        "steps": [
+            {
+                "instruction": "Sơ chế nguyên liệu\n• Làm sạch rau củ: Rửa sạch toàn bộ các loại rau củ, nấm rơm; gọt vỏ cà rốt, su su, thơm và bóc vỏ hành tím, sả.\n• Cà rốt: Xắt lát tròn dày khoảng 5mm.\n• Su su: Bổ đôi, xắt miếng vừa ăn.\n• Đậu bắp: Cắt bỏ cuống, xắt khúc vừa ăn.\n• Đậu que: Tước xơ, xắt khúc dài tương đương đậu bắp.\n• Cà tím: Gọt bớt vỏ xen kẽ, xắt khoanh tròn dày khoảng 2cm.\n• Thơm/dứa: Bổ dọc làm đôi phần nửa quả, xắt miếng vừa ăn.\n• Nấm rơm: Gọt sạch phần chân nấm, rửa sạch và cho chung vào rổ cùng các loại rau củ đã cắt.\n• Đậu hũ: Cắt mỗi miếng đậu hũ thành các khối vuông nhỏ vừa ăn.\n• Xay nhuyễn sả và hành tím\n\nGhi chú nguyên liệu:\nDầu ăn: 1 phần (Lượng vừa đủ để chiên đậu hũ và phi thơm).",
+                "media": [
+                    {
+                        "file": "media/mon_004/Buoc1.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Ướp rau củ\n• Cho rau củ vào tô: Trút toàn bộ phần rau củ và nấm rơm đã sơ chế vào một chiếc tô lớn.\n• Nêm gia vị ướp: Lần lượt cho vào tô 150ml nước tương, 2 muỗng canh đường, 1 muỗng canh hạt nêm chay, 1 muỗng cà phê muối và một ít tiêu xay.\n• Trộn đều: Dùng đũa trộn đều tay để các loại rau củ áo đều gia vị, để yên cho thấm trong lúc sơ chế các bước tiếp theo.",
+                "media": [
+                    {
+                        "file": "media/mon_004/Buoc2.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Chiên đậu hủ\n• Đun nóng dầu: Bắc nồi/chảo lên bếp, cho dầu ăn vào đun nóng.\n• Chiên vàng đậu hũ: Thả từng miếng đậu hũ đã cắt vào chiên trên lửa vừa, lật đều các mặt đến khi lớp vỏ ngoài vàng giòn thì gắp ra đĩa để ráo dầu.",
+                "media": [
+                    {
+                        "file": "media/mon_004/Buoc3.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Thắng nước màu và kho củ quả\n• Thắng nước: Cho 1,5 muỗng canh đường vào nồi (cùng một chút dầu ăn), đun và khuấy đều cho đường tan chảy, chuyển sang màu nâu cánh gián đẹp mắt.\n• Phi thơm hành sả: Đổ toàn bộ hỗn hợp hành tím và sả xay nhuyễn vào nồi nước màu, đảo đều cho dậy mùi thơm vàng.\n• Xào săn rau củ: Trút tô rau củ đã ướp (kèm toàn bộ phần nước ướp) vào nồi, đảo đều tay trên lửa vừa để rau củ săn lại và thấm màu.\n• Thêm nước và đun sôi: Đổ vào nồi 1,5 chén nước lọc (350ml), đảo nhẹ cho ngập đều nguyên liệu. Đậy nắp và nấu sôi, sau đó mở nắp đảo đều thêm một lượt.\n• Kho cùng đậu hũ: Cho phần đậu hũ chiên vàng vào nồi, đảo nhẹ nhàng để đậu hũ không bị nát. Tiếp tục kho thêm 3 – 5 phút để nước kho hơi sánh lại và các nguyên liệu chín mềm, đậm vị.\n• Hoàn thiện: Rắc thêm một lớp tiêu xay lên bề mặt nồi kho rồi tắt bếp.",
+                "media": [
+                    {
+                        "file": "media/mon_004/Buoc4.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Trình bày và thưởng thức\n• Ra đĩa: Múc củ quả kho thập cẩm ra đĩa sâu lòng, rưới phần nước kho sánh đậm lên trên và trang trí thêm vài nhánh ngò rí cho bắt mắt.\n• Thưởng thức: Dùng nóng kèm với cơm trắng.",
+                "media": [
+                    {
+                        "file": "media/mon_004/Buoc5.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "title": "Chả nấm chay",
+        "description": "Chả nấm chay là món chay thanh đạm, giàu dinh dưỡng nhưng đậm đà và bắt mắt không kém chả mặn. Từng miếng chả có lớp vỏ ngoài chiên vàng giòn rụm, bên trong mềm ngọt tự nhiên từ đậu hũ và nấm đùi gà, xen lẫn độ giòn sần sật của nấm mèo và cà rốt băm nhuyễn, dậy mùi thơm dịu của hành lá và tiêu xay. Đặc biệt, chả ráo dầu, không gây ngán, cung cấp nhiều chất xơ và đạm thực vật, thích hợp ăn kèm cơm trắng, bún tươi, rau sống và chấm tương ớt hoặc nước mắm chay",
+        "category": "VEGETARIAN",
+        "difficulty": "Dễ",
+        "cooking_time": 40,
+        "servings": 3,
+        "servings_to": 4,
+        "cover": "media/mon_005/5_cha_nam_chay.jpg",
+        "ingredients": [
+            {
+                "name": "Nấm đùi gà",
+                "amount": 100.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Đậu hũ trắng (loại mềm vừa / medium firm)",
+                "amount": 250.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Cà rốt",
+                "amount": 100.0,
+                "unit": "gram (khoảng 1/2 củ)"
+            },
+            {
+                "name": "Nấm mèo khô (mộc nhĩ)",
+                "amount": 15.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Hành lá",
+                "amount": 1.0,
+                "unit": "nhánh"
+            },
+            {
+                "name": "Ớt sừng",
+                "amount": 1.0,
+                "unit": "trái"
+            },
+            {
+                "name": "Bột mì",
+                "amount": 5.0,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Bột năng",
+                "amount": 5.0,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Bột nêm chay",
+                "amount": 1.0,
+                "unit": "muỗng cà phê"
+            },
+            {
+                "name": "Tiêu xay",
+                "amount": 1.0,
+                "unit": "muỗng cà phê"
+            },
+            {
+                "name": "Dầu ăn",
+                "amount": 1,
+                "unit": "phần"
+            },
+            {
+                "name": "Rau ăn kèm & nước chấm",
+                "amount": 1,
+                "unit": "phần"
+            }
+        ],
+        "ingredient_media": [],
+        "steps": [
+            {
+                "instruction": "Sơ chế nguyên liệu\n• Thái hạt lựu nấm đùi gà : Rửa sạch 100g nấm đùi gà, thái lát mỏng dọc theo thân, cắt sợi nhỏ  rồi xắt hạt lựu nhỏ để tạo độ giòn ngọt cho nhân; cho vào tô lớn .\n• Băm nhuyễn cà rốt : Cà rốt (100g) bào vỏ, thái lát mỏng , xắt sợi chỉ rồi cắt hạt lựu thật nhuyễn trút chung vào tô nấm.\n• Cắt nhuyễn nấm mèo: Lấy 15g nấm mèo đã ngâm nở mềm, rửa sạch, cuộn tròn lại rồi thái sợi mỏng, sau đó băm/cắt nhỏ để tạo độ dai giòn sần sật; cho vào tô nguyên liệu.\n• Thái nhỏ hành lá: Cắt bỏ gốc 1 nhánh hành lá, chẻ dọc phần đầu hành trắng rồi xắt nhuyễn toàn bộ phần đầu hành và lá hành, cho chung vào tô.\n\nGhi chú nguyên liệu:\nDầu ăn: 1 phần (Lượng vừa đủ để chiên áp chảo).\nRau ăn kèm & nước chấm: 1 phần (Rau thơm (húng lủi), xà lách, dưa leo, cà chua, tương ớt hoặc nước mắm chay.).",
+                "media": [
+                    {
+                        "file": "media/mon_005/Buoc1.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Trộn nhân, nêm gia vị và ủ bột\n• Bóp nhuyễn đậu hũ: Cho 250g đậu hũ trắng mềm vừa vào tô rau củ, đeo bao tay thực phẩm bóp nhuyễn đậu hũ và trộn đều với hỗn hợp nấm, cà rốt, hành lá.\n• Nêm gia vị: Cho vào tô 1 muỗng cà phê bột nêm chay và 1 muỗng cà phê tiêu xay.\n• Trộn bột tạo độ kết dính: Lần lượt cho 5 muỗng canh bột mìvà 5 muỗng canh bột năng vào tô. Nhào và trộn đều tay cho đến khi các nguyên liệu hòa quyện thành một khối dẻo mịn, kết dính.\n• Ủ nhân thấm gia vị: Để yên hỗn hợp trong tô nghỉ khoảng 15 phút để gia vị ngấm sâu và bột nghỉ trước khi chiên.",
+                "media": [
+                    {
+                        "file": "media/mon_005/Buoc2.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Nặn viên và chiên chả nấm\n• Đun nóng dầu trong chảo: Bắc chảo phẳng lên bếp, cho lượng dầu ăn vừa đủ láng mặt chảo (không đổ quá nhiều dầu để tránh chả bị ngấm dầu và rã rời) (02:50), đun nóng ở mức lửa vừa.\n• Nặn chả và thả vào chảo: Lấy từng phần nhân vừa ăn, vo tròn rồi ấn dẹt thành miếng tròn vừa phải, nặn đến đâu thả nhẹ vào chảo dầu nóng đến đó.\n• Chiên vàng giòn hai mặt: Chiên trên lửa vừa; khi mặt dưới đã se cứng và vàng đều thì dùng đũa và muỗng lật mặt từng miếng chả, chiên tiếp đến khi cả hai mặt chín vàng đẹp mắt.\n• Vớt chả ra cho ráo dầu: Gắp từng miếng chả ra rây hoặc khay có lót sẵn giấy thấm dầu để hút bớt dầu thừa.",
+                "media": [
+                    {
+                        "file": "media/mon_005/Buoc3.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Trình bày và thưởng thức\n• Bày đĩa trang trí: Xếp các miếng chả nấm chay vàng giòn xung quanh đĩa, đặt thêm ít rau thơm (húng lủi) ở giữa để tăng tính thẩm mỹ.\n• Thưởng thức: Dùng nóng để cảm nhận độ giòn bên ngoài và ngọt dai bên trong, chấm kèm tương ớt hoặc nước mắm chay), ăn cùng cơm trắng, bún tươi và rau sống (xà lách, dưa leo, cà chua).",
+                "media": [
+                    {
+                        "file": "media/mon_005/Buoc4.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "title": "Súp Gà",
+        "description": "Súp Gà  là là món khai vị hoặc bữa sáng, bữa xế thanh nhẹ, bổ dưỡng và dễ tiêu hóa với hương vị ngọt thanh tự nhiên từ nước dùng gà và rau củ. Món súp có độ sánh mịn vừa phải, màu sắc hài hòa bắt mắt như ngoài nhà hàng nhờ sự kết hợp của thịt ức gà xé sợi mềm ngọt, ngô ngọt vàng tươi, đậu Hà Lan xanh mướt, cà rốt đỏ cam, nấm đông cô thơm dịu cùng những vân trứng gà tơ mỏng nhẹ và hành lá, mùi ta (ngò rí) thơm lừng.",
+        "category": "APPETIZER",
+        "difficulty": "Dễ",
+        "cooking_time": 30,
+        "servings": 4,
+        "servings_to": 0,
+        "cover": "media/mon_006/6_sup_ga_ngo_nam.jpg",
+        "ingredients": [
+            {
+                "name": "Thịt gà (ức gà)",
+                "amount": 250.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Hạt ngô ngọt (tách hạt sẵn)",
+                "amount": 60.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Nấm đông cô tươi",
+                "amount": 35.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Đậu Hà Lan",
+                "amount": 30.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Hành tây",
+                "amount": 50.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Cà rốt",
+                "amount": 20.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Trứng gà",
+                "amount": 30.0,
+                "unit": "(đến 50g)"
+            },
+            {
+                "name": "Hành khô (hành tím)",
+                "amount": 1.0,
+                "unit": "củ"
+            },
+            {
+                "name": "Hành lá và mùi ta (ngò rí)",
+                "amount": 10.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Nước lọc (hoặc nước ninh xương gà)",
+                "amount": 850.0,
+                "unit": "ml"
+            },
+            {
+                "name": "Bột năng",
+                "amount": 18.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Chất béo phi hành",
+                "amount": 1,
+                "unit": "phần"
+            },
+            {
+                "name": "Gia vị",
+                "amount": 1,
+                "unit": "phần"
+            }
+        ],
+        "ingredient_media": [],
+        "steps": [
+            {
+                "instruction": "Sơ chế nguyên liệu\n• Luộc ức gà và lọc nước dùng: Rửa sạch 250g ức gà, cho vào nồi cùng 850ml nước lọc hoặc nước ninh xương gà. Luộc trên lửa vừa lớn trong khoảng 12 phút cho gà vừa chín tới (tránh luộc quá lâu làm thịt bị khô và bã). Tắt bếp, gắp gà ra đĩa để nguội, phần nước luộc gà lọc qua rây để loại bỏ cặn thịt, giữ lại làm nước dùng.\n• Xé nhỏ thịt gà: Khi thịt gà đã nguội, dùng tay xé thành các sợi nhỏ vừa ăn (thu được khoảng 150g thịt xé; có thể tăng giảm lượng gà tùy theo sở thích ăn nhiều thịt hay thanh nhẹ).\n• Chuẩn bị rau củ, nấm và hành ngò:\n• Ngô ngọt (60g) tách hạt sẵn, đậu Hà Lan (30g) rửa sạch.\n• Cà rốt (20g) và hành tây (50g) thái hạt lựu nhỏ.\n• Nấm đông cô tươi (35g) chia làm đôi: một nửa thái lát mỏng, nửa còn lại cắt hạt lựu kích thước tương đồng với cà rốt và hành tây.\n• Hành khô (1 củ) băm nhỏ; hành lá và mùi ta (10g) thái nhỏ.\n• Đánh tan trứng gà: Đập 1 quả trứng gà ra cốc, dùng thìa khuấy/đánh thật đều để lòng trắng và lòng đỏ hòa quyện hoàn toàn, giúp vân trứng mỏng mịn khi đổ vào súp.\n\nGhi chú nguyên liệu:\nThịt gà (ức gà): 250 gram đã làm sạch (sau khi luộc chín và xé nhỏ thu được khoảng 150g thịt gà xé).\nBột năng: 18 gram hòa tan với 30ml nước lọc (tương đương khoảng 3 muỗng canh nước).\nChất béo phi hành: 1 phần (Một ít dầu ăn hoặc tận dụng phần váng mỡ gà từ nồi nước luộc gà).\nGia vị: 1 phần (Bột nêm (khoảng 1/2 muỗng cà phê để xào rau củ + lượng vừa ăn nêm nước súp), một chút bột ngọt và tiêu xay rắc khi thưởng thức).",
+                "media": [
+                    {
+                        "file": "media/mon_006/Buoc1.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Phi thơm hành và xào sơ rau củ\n• Phi thơm hành khô: Bắc chảo lên bếp, cho vào một ít dầu ăn hoặc hớt phần váng mỡ từ nồi nước luộc gà. Khi mỡ nóng bốc hơi, cho hành khô băm nhỏ vào phi vàng thơm.\n• Xào hành tây và cà rốt: Trút hành tây và cà rốt cắt hạt lựu vào đảo nhanh tay, nêm thêm 1/2 muỗng cà phê bột nêm cho rau củ đậm đà, ngọt thơm. Đảo đều rồi tắt bếp, trút phần nhân xào ra đĩa riêng.",
+                "media": [
+                    {
+                        "file": "media/mon_006/Buoc2.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Nấu nước dùng, tạo độ sánh và vân trứng\n• Nấu chín ngô ngọt, đậu Hà Lan và nấm: Đổ 850ml nước dùng gà đã lọc vào nồi. Cho trực tiếp hạt ngô ngọt, đậu Hà Lan và nấm đông cô tươi vào nồi (không xào trước để giữ độ ngọt tươi tự nhiên và mùi thơm dịu của nấm). Đun sôi rồi hạ xuống lửa vừa trong khoảng 3 phút cho các nguyên liệu chín mềm.\n• Cho thịt gà, rau củ xào và nêm gia vị: Cho phần hành tây, cà rốt đã xào cùng thịt gà xé sợi vào nồi, đảo đều. Nêm vào nồi bột nêm và một chút bột ngọt sao cho vị thanh vừa ăn.\n• Pha và xuống bột năng tạo độ sánh: Hòa tan 18g bột năng với 30ml nước lọc (khoảng 3 muỗng canh). Đổ từ từ nước bột năng vào nồi súp, vừa đổ vừa khuấy đều tay để súp sánh mịn, không vón cục, sau đó đun thêm khoảng 1 phút cho bột chín trong. (Lưu ý: Súp sau khi múc ra bát nguội bớt sẽ sánh đặc hơn một chút so với lúc đang sôi trên bếp).\n• Tạo vân trứng tơ: Đổ từ từ trứng gà đã đánh tan qua một chiếc rây lọc, kết hợp lắc nhẹ rây để trứng rơi xuống thành các tia mảnh, đồng thời dùng thìa hoặc đũa khuấy nhẹ tạo vân trứng mỏng đẹp mắt. Chỉ dùng khoảng 1/2 lượng trứng (tương đương 30g) nếu muốn súp thanh thoáng, không bị quá đặc nhân; nấu thêm khoảng 30 giây cho trứng chín.\n• Hoàn thiện: Nêm nếm lại lần cuối cho vừa khẩu vị, rắc hành lá và mùi ta thái nhỏ vào đảo đều rồi tắt bếp.",
+                "media": [
+                    {
+                        "file": "media/mon_006/Buoc3.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Trình bày và thưởng thức\n• Múc ra bát: Múc súp gà ra 4 bát, rắc thêm một ít tiêu xay lên bề mặt cho dậy mùi thơm và thưởng thức ngay khi còn nóng.",
+                "media": [
+                    {
+                        "file": "media/mon_006/Buoc4.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "title": "Gỏi Giò Lụa Dưa Leo",
+        "description": "Gỏi Giò Lụa Dưa Leo là món gỏi thanh mát, chống ngán, rất thích hợp dùng làm món khai vị trong các bữa tiệc gia đình hoặc thực đơn ngày Tết. Món ăn kết hợp hài hòa giữa vị dai ngọt đậm đà của giò lụa (chả lụa), độ giòn sần sật của dưa leo và cà rốt ngâm muối đường, quyện cùng nước sốt trộn chua ngọt cay nhẹ tỉ lệ chuẩn. Điểm nhấn tạo nên sức hấp dẫn đặc trưng cho đĩa gỏi là hương thơm tươi mát của rau húng lủi, ngò rí hòa cùng hành tím phi giòn rụm và đậu phộng rang bùi béo, thường được dọn kèm bánh phồng tôm và nước sốt chấm.",
+        "category": "APPETIZER",
+        "difficulty": "Dễ",
+        "cooking_time": 35,
+        "servings": 4,
+        "servings_to": 5,
+        "cover": "media/mon_007/7_goi_gio_lua_dua_leo.jpg",
+        "ingredients": [
+            {
+                "name": "Chả lụa (giò lụa)",
+                "amount": 500.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Dưa leo",
+                "amount": 500.0,
+                "unit": "gram (khoảng 3 trái)"
+            },
+            {
+                "name": "Cà rốt",
+                "amount": 300.0,
+                "unit": "gram (khoảng 2 củ)"
+            },
+            {
+                "name": "Hành tím",
+                "amount": 50.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Đậu phộng rang sẵn (bóc vỏ)",
+                "amount": 50.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Rau thơm",
+                "amount": 1,
+                "unit": "phần"
+            },
+            {
+                "name": "Gia vị tươi tạo hương",
+                "amount": 1.0,
+                "unit": "phần"
+            },
+            {
+                "name": "Nước mắm",
+                "amount": 4.0,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Đường",
+                "amount": 5.0,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Nước cốt chanh",
+                "amount": 4.0,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Tương ớt",
+                "amount": 1.0,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Muối",
+                "amount": 1.0,
+                "unit": "muỗng cà phê"
+            },
+            {
+                "name": "Bột chiên giòn",
+                "amount": 1.0,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Dầu ăn",
+                "amount": 1,
+                "unit": "phần"
+            },
+            {
+                "name": "Ăn kèm",
+                "amount": 1,
+                "unit": "phần"
+            }
+        ],
+        "ingredient_media": [
+            {
+                "file": "media/mon_007/7_nguyen_lieu.png",
+                "type": "IMAGE"
+            }
+        ],
+        "steps": [
+            {
+                "instruction": "Sơ chế\n• Cắt dưa leo: Rửa sạch dưa leo, chẻ đôi theo chiều dọc, dùng muỗng nạo bỏ hết phần ruột bên trong để gỏi không bị ra nước. Cắt dưa leo thành các khúc dài khoảng 5 cm, sau đó dùng dao chấn lượn sóng xắt thành các thanh dài vừa ăn.\n• Cắt cà rốt: Gọt vỏ cà rốt, cắt khúc dài khoảng 5 cm tương đương dưa leo, bổ lát dọc rồi dùng dao chấn lượn sóng xắt thành các thanh dài đều nhau.\n• Ướp muối đường: Cho toàn bộ dưa leo và cà rốt đã cắt vào tô lớn, thêm 1 muỗng cà phê muối và 1 muỗng canh đường, trộn đều tay. Để yên ướp trong khoảng 20 phút cho dưa leo và cà rốt tiết bớt nước và giữ được độ giòn.\n• Rửa sạch và vắt ráo: Sau khi ướp đủ thời gian, xả nước lạnh vào tô và rửa lại 2 lần nước để giảm bớt độ mặn. Dùng tay vắt thật ráo nước rồi cho ra rổ để riêng.\n• Cắt chả lụa: Cắt chả lụa thành các khoanh tròn dày khoảng 1 cm, sau đó dùng dao chấn lượn sóng cắt thành từng thanh dài cỡ 1 cm tương đồng với dưa leo và cà rốt.\n• Sơ chế rau thơm và gia vị:\n• Hành tím bóc vỏ, thái lát mỏng.\n• Tỏi bóc vỏ, đập dập hoặc cắt lát rồi băm nhuyễn.\n• Ớt rửa sạch, cắt lát rồi băm nhỏ.\n• Rau húng lủi và ngò rí nhặt rửa sạch, cắt khúc nhỏ.\n\nGhi chú nguyên liệu:\nRau thơm: 1 phần (Húng lủi (1 nắm), ngò rí (1 nắm)).\nGia vị tươi tạo hương: 1 (đến 2 trái chanh tươi, tỏi (khoảng 5 – 6 tép), ớt tươi (tùy khẩu vị ăn cay)).\nĐường: 5 muỗng canh (1 muỗng canh dùng ướp rau củ + 4 muỗng canh pha nước sốt).\nDầu ăn: 1 phần (Lượng vừa đủ để phi hành).\nĂn kèm: 1 phần (Bánh phồng tôm chiên giòn).",
+                "media": [
+                    {
+                        "file": "media/mon_007/Buoc1.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Phi hành tím giòn\n• Áo bột hành tím: Cho phần hành tím đã thái lát ra đĩa, rắc vào 1 muỗng canh bột chiên giòn rồi trộn đều để từng lát hành áo một lớp bột mỏng, giúp hành nhanh vàng và giòn lâu hơn.\n• Chiên hành: Bắc chảo dầu lên bếp, đợi dầu nóng già thì thả hành tím vào chiên trên lửa lớn, đảo đều tay liên tục. Khi thấy lát hành chuyển sang màu vàng đều, cứng giòn và dậy mùi thơm thì tắt bếp, trút ngay qua rây lọc để tách dầu và giữ hành giòn rụm.",
+                "media": [
+                    {
+                        "file": "media/mon_007/Buoc2.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Pha nước sốt trộn gỏi\n• Hòa tan hỗn hợp sốt: Cho vào chén lần lượt 4 muỗng canh nước mắm, 4 muỗng canh đường, 4 muỗng canh nước cốt chanh (theo tỉ lệ 1:1:1) và 1 muỗng canh tương ớt để tạo màu đẹp cùng độ sánh nhẹ. Khuấy đều cho đường tan hoàn toàn.\n• Thêm tỏi ớt: Trút phần tỏi băm và ớt băm vào khuấy đều. Phần nước sốt này vừa dùng để trộn gỏi, vừa giữ lại phần dư làm nước chấm ăn kèm.",
+                "media": [
+                    {
+                        "file": "media/mon_007/Buoc3.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Trộn gỏi theo từng phần\n• Trộn dưa leo và cà rốt: Cho dưa leo và cà rốt đã vắt ráo vào tô lớn, rưới vào khoảng 5 muỗng canh nước sốt, trộn đều và để yên khoảng 1 phút cho thấm vị.\n• Trộn chả lụa: Cho chả lụa vào một tô lớn khác, rưới vào 5 muỗng canh nước sốt, trộn đều và để thấm khoảng 1 phút.\n• Trộn hoàn thiện: Trút phần dưa leo và cà rốt đã ngấm sốt vào tô chả lụa (chắt bỏ phần nước tiết ra dưới đáy tô rau củ). Tiếp tục cho vào tô rau húng lủi cắt nhỏ, ngò rí cắt nhỏ, 1/2 lượng hành tím phi, 1/2 lượng đậu phộng rang và 2 muỗng canh nước sốt trộn. Trộn nhanh và đều tay trong khoảng 1 phút để tất cả nguyên liệu hòa quyện.",
+                "media": [
+                    {
+                        "file": "media/mon_007/Buoc4.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Trình bày và thưởng thức\n• Bày đĩa: Gắp gỏi ra đĩa lớn, rắc nốt phần hành tím phi và đậu phộng rang còn lại lên trên mặt cho đẹp mắt.\n• Thưởng thức: Dùng ngay sau khi trộn để giữ trọn độ giòn ngon của rau củ, ăn kèm với bánh phồng tôm và chén nước sốt chấm.",
+                "media": [
+                    {
+                        "file": "media/mon_007/Buoc5.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": 8,
+        "title": "Gà rim nước mắm",
+        "description": "Gà Rim Nước Mắm là món mặn đậm đà, cực kỳ \"hao cơm\" cho bữa ăn gia đình, mang đến một lựa chọn hấp dẫn bên cạnh các món quen thuộc như gà kho gừng hay gà rán. Từng miếng thịt gà (phần đùi gà góc tư tách riêng tỏi đùi và má đùi) được chiên áp chảo xém vàng bùi bên ngoài, sau đó rim thấm đẫm trong phần nước sốt mắm đường sánh kẹo. Thành phẩm có lớp da bóng bẩy màu nâu đỏ cánh gián bắt mắt, thịt bên trong mềm ẩm mà không bị khô bở, hòa quyện vị mặn mà vừa miệng, thoảng chút ngọt dịu nhẹ cùng hương thơm ấm của hành, tỏi, gừng, ớt.",
+        "category": "MAIN",
+        "difficulty": "Dễ",
+        "cooking_time": 45,
+        "servings": 4,
+        "servings_to": 0,
+        "cover": "media/mon_008/8_ga_rim_nuoc_mam.jpg",
+        "ingredients": [
+            {
+                "name": "Thịt gà",
+                "amount": 1.0,
+                "unit": "kg"
+            },
+            {
+                "name": "Bột nêm",
+                "amount": 0.3333333333333333,
+                "unit": "thìa canh"
+            },
+            {
+                "name": "Hành khô (hành tím)",
+                "amount": 2.0,
+                "unit": "củ"
+            },
+            {
+                "name": "Tỏi",
+                "amount": 5.0,
+                "unit": "tép"
+            },
+            {
+                "name": "Gừng",
+                "amount": 1.0,
+                "unit": "đốt nhỏ"
+            },
+            {
+                "name": "Ớt cay",
+                "amount": 1,
+                "unit": "phần"
+            },
+            {
+                "name": "Nguyên liệu làm sạch gà",
+                "amount": 1,
+                "unit": "phần"
+            },
+            {
+                "name": "Nước mắm",
+                "amount": 2.0,
+                "unit": "thìa canh"
+            },
+            {
+                "name": "Đường",
+                "amount": 0.6666666666666666,
+                "unit": "(đến 1 thìa canh)"
+            },
+            {
+                "name": "Tương ớt",
+                "amount": 1.0,
+                "unit": "thìa canh"
+            },
+            {
+                "name": "Nước lọc",
+                "amount": 5.0,
+                "unit": "thìa canh"
+            },
+            {
+                "name": "Nước màu đường",
+                "amount": 1.5,
+                "unit": "thìa canh"
+            }
+        ],
+        "ingredient_media": [
+            {
+                "file": "media/mon_008/8_nguyen_lieu.png",
+                "type": "IMAGE"
+            }
+        ],
+        "steps": [
+            {
+                "instruction": "Sơ chế và ướp thịt gà\n• Làm sạch và khía thịt gà: Bóp rửa 1 kg thịt gà với muối hạt cùng nước cốt chanh (hoặc rượu gừng) để làm sạch và khử mùi, sau đó xả sạch lại với nước và để thật ráo. Dùng dao khía vài đường ở mặt sau từng miếng thịt gà để thịt dễ thấm gia vị hơn.\n• Ướp bột nêm: Cho thịt gà vào tô lớn, thêm 1/3 thìa canh bột nêm rồi dùng tay bóp trộn đều khắp các miếng gà để thịt đậm vị từ bên trong.\n• Giã gia vị thơm và ướp gà: Cho 2 củ hành khô, 5 tép tỏi, 1 đốt gừng nhỏ và ớt tươi (tùy khẩu vị) vào cối giã nhỏ nhuyễn. Trút toàn bộ hỗn hợp vừa giã vào tô gà, trộn đều tay rồi để thịt gà nghỉ khoảng 15 – 20 phút cho thấm hương vị.\n\nGhi chú nguyên liệu:\nThịt gà: 1 kg (nên dùng gà lai để thịt mềm mà không bị bở; chọn phần góc tư đùi gà, tách riêng tỏi đùi và má đùi hoặc chặt nhỏ tùy thích).\nỚt cay: 1 phần (Tùy ý (khoảng 1 quả nếu ăn được cay)).\nNguyên liệu làm sạch gà: 1 phần (Muối hạt, nước cốt chanh hoặc rượu gừng).\nNước mắm: 2 thìa canh (điều chỉnh nhẹ tùy độ đậm nhạt của từng loại nước mắm).\nNước màu đường: 1.5 thìa canh (có thể thay bằng dầu màu điều hoặc tăng thêm lượng đường nếu không có sẵn).",
+                "media": [
+                    {
+                        "file": "media/mon_008/Buoc1.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Pha nước sốt mắm đường\n• Pha hỗn hợp sốt: Trong lúc chờ gà thấm gia vị, chuẩn bị một chiếc chén và lần lượt cho vào: 2 thìa canh nước mắm, 2/3 đến 1 thìa canh đường, 1 thìa canh tương ớt (vừa tạo màu vừa tạo độ sánh), 5 thìa canh nước lọc và 1,5 thìa canh nước màu đường để tạo màu nâu đỏ bóng đẹp mắt.\n• Khuấy tan gia vị: Khuấy đều tay cho đường và các nguyên liệu hòa tan hoàn toàn thành hỗn hợp nước sốt rim.",
+                "media": [
+                    {
+                        "file": "media/mon_008/Buoc2.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Chiên áp chảo sơ thịt gà\n• Làm nóng dầu: Bắc chảo lên bếp, cho vào một lượng dầu ăn vừa phải (nhiều hơn lượng dầu xào nấu thông thường một chút) và đun nóng.\n• Gạt bỏ xác gia vị và chiên sơ gà: Trước khi thả gà vào chảo, gạt bớt phần hành, tỏi, gừng, ớt bám trên bề mặt miếng thịt để tránh bị cháy đen khi chiên. Đặt từng miếng gà vào chảo, áp mặt da xuống trước để định hình.\n• Chiên xém vàng và chắt bớt dầu: Chiên vừa tới để phần da hết màu đỏ và có độ xém vàng bùi, thịt vừa chín tới (không chiên quá kỹ làm thịt bị khô). Khi đạt độ xém mong muốn, tắt bếp và chắt bớt phần dầu chiên ra chén, chỉ giữ lại trong chảo khoảng 2 thìa canh dầu.",
+                "media": [
+                    {
+                        "file": "media/mon_008/Buoc3.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Rim gà với nước sốt mắm đường\n• Rưới sốt và rim lửa nhỏ vừa: Đặt chảo gà trở lại bếp, bật lửa nhỏ vừa. Rưới đều phần nước sốt mắm đường đã pha lên khắp các miếng gà rồi đậy nắp chảo lại. Rim gà trong khoảng 6 – 8 phút; thỉnh thoảng mở nắp lật đảo để các mặt miếng gà thấm đều gia vị.\n• Nêm chỉnh và tạo độ sánh bóng: Sau khoảng 8 phút rim, thịt gà đã mềm và ngấm gia vị; lúc này có thể nếm thử và điều chỉnh lại vị cho vừa khẩu vị. Tăng nhiệt lên mức lửa lớn hơn và lắc nhẹ chảo để gà không bị sát đáy, giúp miếng gà săn lại, lên màu nâu đỏ bóng đẹp và phần nước sốt sánh kẹo như ý thì tắt bếp.",
+                "media": [
+                    {
+                        "file": "media/mon_008/Buoc4.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Trình bày và thưởng thức\n• Bày đĩa: Gắp từng miếng gà rim ra đĩa, rưới phần nước sốt sánh kẹo còn lại trong chảo lên trên (có thể rắc thêm một chút tiêu xay) và trang trí vài sợi hành lá chẻ nhỏ cho đẹp mắt.\n• Thưởng thức: Dùng nóng với cơm trắng, ăn kèm dưa chuột, rau luộc hoặc salad.",
+                "media": [
+                    {
+                        "file": "media/mon_008/Buoc5.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": 9,
+        "title": "Cá Basa Kho Tộ",
+        "description": "Cá Basa Kho Tộ là món mặn dân dã, đậm đà và cực kỳ \"hao cơm\" cho bữa ăn gia đình, được chế biến theo phương pháp kho nhanh gọn mà không cần ướp cầu kỳ trước. Từng khứa cá basa béo mềm, săn chắc, không hề bị tanh nhờ được sơ chế kỹ và kho cùng nước sôi. Thành phẩm có màu nâu vàng cánh gián tự nhiên bóng đẹp từ nước màu đường thắng thủ công, hòa quyện trong phần nước sốt sánh kẹo đậm vị mặn ngọt hài hòa, dậy mùi thơm nồng của hành tím, tỏi phi, tiêu xay, ớt cay và hành lá.",
+        "category": "MAIN",
+        "difficulty": "Dễ",
+        "cooking_time": 20,
+        "servings": 2,
+        "servings_to": 4,
+        "cover": "media/mon_009/9_ca_kho_to.jpg",
+        "ingredients": [
+            {
+                "name": "Cá basa (cắt khứa sẵn)",
+                "amount": 500.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Hành tím",
+                "amount": 1.0,
+                "unit": "củ"
+            },
+            {
+                "name": "Tỏi",
+                "amount": 2.0,
+                "unit": "tép"
+            },
+            {
+                "name": "Hành lá",
+                "amount": 1.0,
+                "unit": "(đến 2 nhánh)"
+            },
+            {
+                "name": "Ớt cay",
+                "amount": 1.0,
+                "unit": "(đến 2 trái)"
+            },
+            {
+                "name": "Nước mắm",
+                "amount": 2.0,
+                "unit": "thìa"
+            },
+            {
+                "name": "Hạt nêm",
+                "amount": 0.5,
+                "unit": "thìa"
+            },
+            {
+                "name": "Đường",
+                "amount": 1.5,
+                "unit": "thìa"
+            },
+            {
+                "name": "Tiêu xay",
+                "amount": 0.3333333333333333,
+                "unit": "thìa"
+            },
+            {
+                "name": "Nước lọc",
+                "amount": 2.0,
+                "unit": "thìa (dùng pha nước sốt)"
+            },
+            {
+                "name": "Dầu ăn",
+                "amount": 1.0,
+                "unit": "thìa (dùng thắng nước màu)"
+            },
+            {
+                "name": "Muối",
+                "amount": 1.0,
+                "unit": "ít (dùng bóp rửa khử tanh cá)"
+            },
+            {
+                "name": "Nước sôi (hoặc nước thật nóng)",
+                "amount": 1,
+                "unit": "phần (Lượng vừa đủ để kho cá)"
+            }
+        ],
+        "ingredient_media": [
+            {
+                "file": "media/mon_009/9_nguyen_lieu.png",
+                "type": "IMAGE"
+            }
+        ],
+        "steps": [
+            {
+                "instruction": "Sơ chế nguyên liệu\n• Làm sạch và khử tanh cá basa: Cho 500g cá basa cắt khứa vào tô, thêm một ít muối rồi bóp nhẹ đều các mặt cá. Dùng dao cạo sạch lớp màng đen ở phần bụng cá và loại bỏ hết phần máu đông dọc theo xương sống để cá không bị tanh, chỉ giữ lại phần thịt và mỡ cá. Sau đó rửa sạch cá nhiều lần với nước lạnh và để ra rổ cho ráo nước.\n• Sơ chế hành, tỏi, ớt: Bóc vỏ hành tím và tỏi rồi băm nhuyễn. Hành lá rửa sạch, cắt nhỏ phần gốc đầu hành trộn chung với hành tím và tỏi băm; phần lá hành xanh thái nhỏ để riêng dùng trang trí sau cùng. Ớt tươi rửa sạch, cắt lát nhỏ.\n\nGhi chú nguyên liệu:\nCá basa (cắt khứa sẵn): 500 gram (có thể thay thế bằng các loại cá béo nhiều mỡ khác như cá hú, cá trê; nếu dùng cá thịt chắc và khô như cá lóc, cá chép thì cần ướp trước và kho lửa nhỏ).\nĐường: 1.5 thìa (1/2 thìa dùng pha nước sốt + 1 thìa dùng thắng nước màu).\nTiêu xay: 0.333333 (đến 1/2 thìa (một ít tùy khẩu vị)).",
+                "media": [
+                    {
+                        "file": "media/mon_009/Buoc1.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Pha hỗn hợp gia vị kho cá\n• Pha nước sốt trước khi nấu: Cho vào chén lần lượt 2 thìa nước mắm (loại thìa 10ml), 1/2 thìa hạt nêm, 1/2 thìa đường, một ít tiêu xay và khoảng 2 thìa nước lọc.\n• Khuấy tan gia vị: Khuấy đều tay cho đường và hạt nêm tan hoàn toàn. Việc pha sẵn hỗn hợp gia vị giúp tiết kiệm thao tác nêm nếm và hạn chế đảo nhiều làm nát cá khi kho.",
+                "media": [
+                    {
+                        "file": "media/mon_009/Buoc2.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Thắng nước màu và áp chảo săn cá\n• Thắng nước màu đường: Đặt nồi (nồi đất hoặc nồi sứ) lên bếp, cho vào khoảng 1 thìa dầu ăn và 1 thìa đường, bật lửa vừa. Đun và đảo nhẹ đến khi đường tan chảy và bắt đầu chuyển sang màu vàng cánh gián nhạt thì nhanh tay tắt bếp ngay để tránh đường bị cháy khét.\n• Phi thơm hành tỏi và áp màu cho cá: Tận dụng lượng nhiệt nóng còn lại trong nồi, cho hỗn hợp hành tím, tỏi băm và gốc hành lá vào đảo nhanh khoảng 10 giây cho dậy mùi thơm và nước màu lên màu đẹp hơn. Tiếp theo, xếp từng khứa cá basa vào nồi, lật đều hai mặt để cá áo đều lớp nước màu vàng nâu đẹp mắt.\n• Làm săn thịt cá và rưới sốt: Bật bếp trở lại để thịt cá săn chắc hơn, sau đó rưới toàn bộ chén hỗn hợp gia vị đã pha vào nồi. Tiếp tục nấu và nhẹ nhàng lật trở các khứa cá để nước sốt thấm đều hai mặt.",
+                "media": [
+                    {
+                        "file": "media/mon_009/Buoc3.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Kho cá với nước sôi\n• Châm nước sôi và thêm ớt: Khi thấy phần nước sốt gia vị bắt đầu sánh đặc lại, rót thêm nước sôi (hoặc nước thật nóng) vào nồi với lượng vừa đủ (không đổ quá nhiều) để cá không bị tanh. Thêm vài lát ớt cay vào để tăng hương vị.\n• Kho cá trên lửa vừa: Với loại cá thịt mềm và béo như cá basa, kho nhanh trên lửa vừa trong khoảng 10 – 15 phút cho cá chín mềm, thấm gia vị mà vẫn giữ được vị béo ngọt tự nhiên. Trong quá trình kho, nhẹ nhàng lật trở cá 1 – 2 lần để cá chín và ngấm sốt đều cả hai mặt. (Lưu ý: Nếu kho các loại cá thịt chắc và khô như cá lóc, cá chép thì cần ướp cá trước, kho trên lửa nhỏ và đun đến khi nước sốt cạn sệt hẳn).\n• Hoàn thiện: Khi nước kho đã sánh kẹo lại và cá lên màu nâu bóng hấp dẫn thì tắt bếp, rắc phần hành lá thái nhỏ và ớt cắt lát lên trên bề mặt.",
+                "media": [
+                    {
+                        "file": "media/mon_009/Buoc4.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Trình bày và thưởng thức\n• Thưởng thức: Dọn cá kho tộ dùng nóng ngay trong nồi cùng cơm trắng, chan thêm phần nước sốt kho sánh đậm đà lên cơm.",
+                "media": [
+                    {
+                        "file": "media/mon_009/Buoc5.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": 10,
+        "title": "Canh cà chua trứng",
+        "description": "Canh Cà Chua Trứng là món canh thanh mát, bổ dưỡng và cực kỳ nhanh gọn cho bữa cơm gia đình hằng ngày. Món ăn nổi bật với sắc đỏ cam tự nhiên bắt mắt từ cà chua xào nhừ hòa quyện cùng những vân trứng gà đánh bông tơi mềm mại, điểm xuyết thêm miếng cà chua múi cau chín tới, màu xanh tươi của hành hương, ngò rí và chút tiêu xay ấm nồng. Nước canh có vị chua ngọt thanh dịu, đậm đà vừa miệng, đặc biệt có thêm phần lòng đỏ trứng lòng đào béo dẻo hấp dẫn khi thưởng thức nóng.",
+        "category": "SOUP",
+        "difficulty": "Dễ",
+        "cooking_time": 10,
+        "servings": 3,
+        "servings_to": 4,
+        "cover": "media/mon_010/10_canh_ca_chua_trung.jpg",
+        "ingredients": [
+            {
+                "name": "Trứng gà ta",
+                "amount": 4.0,
+                "unit": "quả"
+            },
+            {
+                "name": "Cà chua",
+                "amount": 5.0,
+                "unit": "quả"
+            },
+            {
+                "name": "Hành tím",
+                "amount": 5,
+                "unit": "củ (5–6 củ)"
+            },
+            {
+                "name": "Hành hương (hành lá)",
+                "amount": 1,
+                "unit": "phần (Vài cọng)"
+            },
+            {
+                "name": "Ngò rí (rau mùi)",
+                "amount": 1,
+                "unit": "phần (Vài cọng)"
+            },
+            {
+                "name": "Nước lọc",
+                "amount": 1.1,
+                "unit": "lít"
+            },
+            {
+                "name": "Dầu ăn",
+                "amount": 2.0,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Nước mắm",
+                "amount": 5.5,
+                "unit": "muỗng cà phê"
+            },
+            {
+                "name": "Đường",
+                "amount": 1.5,
+                "unit": "muỗng cà phê"
+            },
+            {
+                "name": "Hạt nêm",
+                "amount": 1.0,
+                "unit": "muỗng nhỏ"
+            },
+            {
+                "name": "Bột ngọt",
+                "amount": 0.5,
+                "unit": "muỗng nhỏ"
+            },
+            {
+                "name": "Tiêu xay",
+                "amount": 1.0,
+                "unit": "ít"
+            }
+        ],
+        "ingredient_media": [
+            {
+                "file": "media/mon_010/10_nguyen_lieu.jpg",
+                "type": "IMAGE"
+            }
+        ],
+        "steps": [
+            {
+                "instruction": "Sơ chế nguyên liệu\n• Cắt nhỏ hành lá và ngò rí: Rửa sạch hành hương (hành lá) và ngò rí, cắt nhỏ rồi cho vào chén để riêng.\n• Băm nhỏ hành tím: Bóc vỏ hành tím, thái lát mỏng rồi băm nhỏ, trút ra chén riêng.\n• Sơ chế cà chua: Rửa sạch 5 quả cà chua và chia làm 2 phần: lấy gần một nửa bổ múi cau để riêng ra đĩa; phần hơn một nửa còn lại cắt nhỏ rồi dùng dao băm sơ qua, cho hết ra chén.\n• Tách và đánh tan trứng: Đập 4 quả trứng gà ta vào tô, sau đó dùng muỗng vớt riêng 2 lòng đỏ trứng ra một chén nhỏ (để làm trứng lòng đào ở bước cuối). Nêm vào tô trứng còn lại 1/2 muỗng nhỏ bột ngọt và 1 muỗng cà phê nước mắm để trứng đậm vị và không bị tanh, rồi dùng đũa khuấy đánh tan đều.\n\nGhi chú nguyên liệu:\nTrứng gà ta: 4 quả (có thể thay thế bằng trứng gà công nghiệp hoặc trứng vịt đều được).\nCà chua: 5 quả (chia làm 2 phần: gần một nửa cắt múi cau, hơn một nửa cắt nhỏ băm sơ).\nHành tím: 1 phần (Vài củ nhỏ (khoảng 5 – 6 củ)).\nNước lọc: 1.1 lít (có thể tăng lên 1,3 lít nếu thích ăn canh loãng hơn).\nNước mắm: 1 muỗng cà phê (ướp trứng) + 1,5 muỗng canh nước mắm ngon 32 độ đạm (nêm canh).\nĐường: 1 muỗng cà phê (xào cà chua) + 1/2 muỗng cà phê (nêm canh).\nHạt nêm: 1 muỗng nhỏ (khoảng 1 muỗng cà phê).\nBột ngọt: 0.5 muỗng nhỏ (ướp trứng) + một xíu (nêm canh).",
+                "media": [
+                    {
+                        "file": "media/mon_010/Buoc1.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Phi thơm hành và xào nhừ cà chua\n• Phi thơm hành tím: Đặt nồi lên bếp, bật lửa lớn hơn mức lửa nhỏ một chút và cho vào khoảng 2 muỗng canh dầu ăn. Khi dầu nóng, trút toàn bộ hành tím băm vào phi cho vàng và dậy mùi thơm.\n• Xào nhừ cà chua băm: Cho hết phần cà chua đã băm nhỏ vào nồi đảo đều để cà chua ngấm dầu hành. Nêm vào 1 muỗng cà phê đường và 1 muỗng nhỏ hạt nêm, trộn đều rồi tiếp tục xào trong khoảng hơn 1 phút cho cà chua chín nhừ và ra màu đẹp.",
+                "media": [
+                    {
+                        "file": "media/mon_010/Buoc2.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Nấu nước canh và đánh trứng tạo vân\n• Đun sôi nước canh và hòa màu cà chua: Đổ 1,1 lít nước lọc vào nồi cà chua đã xào nhừ (có thể cho 1,3 lít nếu thích ăn loãng hơn), tăng lửa lớn hơn một chút để nồi canh nhanh sôi. Khi nước sôi, dùng đũa khuấy nhẹ (\"phả sơ\") trên bề mặt để lớp màu vàng cam tự nhiên của cà chua hòa tan vào nước, sau đó dùng muôi vớt sạch lớp bọt nổi bên trên. Tiếp tục nấu thêm khoảng 30 giây để gia vị và vị ngọt từ cà chua tiết hết ra nước canh.\n• Đổ trứng tạo vân bông tơi: Hạ lửa về mức nhỏ nhất. Đổ từ từ tô trứng đã đánh tan vào nồi theo từng ít một, đồng thời dùng đũa khuấy đều liên tục để trứng bông tơi mịn đẹp mắt (nếu thích vân trứng to hơn, giữ lửa trung bình và đánh trứng chậm tay hơn).\n• Nêm gia vị và thêm cà chua múi cau: Vặn lửa lên lại mức trung bình để nồi canh sôi trở lại. Nêm vào nồi 1/2 muỗng cà phê đường, một xíu bột ngọt và 1,5 muỗng canh nước mắm ngon (32 độ đạm), khuấy nhẹ cho tan đều. Tiếp theo, cho toàn bộ phần cà chua cắt múi cau vào nồi.",
+                "media": [
+                    {
+                        "file": "media/mon_010/Buoc3.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Hoàn thiện và thưởng thức\n• Cho rau nêm và lòng đỏ trứng: Đợi nồi canh sôi bùng lên thì trút toàn bộ hành lá, ngò rí đã cắt nhỏ vào và rắc thêm một ít tiêu xay cho dậy mùi thơm. Khuấy đều rau nêm vào trong canh rồi tắt bếp ngay. Cuối cùng, nhẹ nhàng thả 2 lòng đỏ trứng đã tách riêng vào mặt nồi canh để tạo độ béo dẻo lòng đào.",
+                "media": [
+                    {
+                        "file": "media/mon_010/Buoc4.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": 11,
+        "title": "Canh Bí Đỏ Thịt Bằm",
+        "description": "Canh Bí Đỏ Thịt Bằm là món canh dân dã, cách nấu không cầu kỳ nhưng mang lại hương vị thanh mát, thơm ngon, dễ ăn và rất giàu dinh dưỡng, đặc biệt phù hợp để bồi bổ, tăng cường sức khỏe cho người đang ốm hoặc mới ốm dậy. Món ăn nổi bật với sắc vàng cam tự nhiên bắt mắt của bí đỏ chín mềm dẻo mà không hề bị bở nát, kết hợp cùng thịt heo bằm (phần nạc vai có dắt chút mỡ) mềm ngọt, đậm đà, không bị khô bã. Tất cả hòa quyện trong phần nước canh ngọt thanh tự nhiên và dậy mùi thơm đặc trưng của hành lá, mùi tàu.",
+        "category": "SOUP",
+        "difficulty": "Dễ",
+        "cooking_time": 30,
+        "servings": 3,
+        "servings_to": 0,
+        "cover": "media/mon_011/011_canh_bi_do_thit_bam.jpg",
+        "ingredients": [
+            {
+                "name": "Bí đỏ (bí hồ lô)",
+                "amount": 1.0,
+                "unit": "trái"
+            },
+            {
+                "name": "Thịt heo bằm",
+                "amount": 250.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Hành khô (hành tím)",
+                "amount": 4.0,
+                "unit": "củ"
+            },
+            {
+                "name": "Hành lá",
+                "amount": 1.0,
+                "unit": "ít (vài nhánh)"
+            },
+            {
+                "name": "Mùi tàu (ngò gai)",
+                "amount": 1.0,
+                "unit": "ít (vài lá)"
+            },
+            {
+                "name": "Nước lọc",
+                "amount": 1.2,
+                "unit": "(đến 1,5 lít)"
+            },
+            {
+                "name": "Dầu ăn",
+                "amount": 3.0,
+                "unit": "thìa canh"
+            },
+            {
+                "name": "Bột nêm",
+                "amount": 2.0,
+                "unit": "thìa cà phê"
+            },
+            {
+                "name": "Bột canh",
+                "amount": 2.0,
+                "unit": "thìa cà phê"
+            },
+            {
+                "name": "Nước mắm",
+                "amount": 3.0,
+                "unit": "thìa cà phê"
+            },
+            {
+                "name": "Bột ngọt",
+                "amount": 1.0,
+                "unit": "thìa cà phê"
+            }
+        ],
+        "ingredient_media": [
+            {
+                "file": "media/mon_011/011_nguyen_lieu.png",
+                "type": "IMAGE"
+            }
+        ],
+        "steps": [
+            {
+                "instruction": "Sơ chế và ướp nguyên liệu\n• Sơ chế bí đỏ: Gọt sạch vỏ 450g bí đỏ, cắt bỏ núm cuống và phần đầu, bổ đôi rồi nạo bỏ hết phần ruột và hạt bên trong. Rửa sạch bí đỏ và cắt thành các miếng vuông vừa ăn.\n• Ướp bí đỏ: Cho bí đỏ đã cắt vào tô, thêm 1 thìa cà phê bột nêm (hoặc thay thế bằng 1/2 thìa cà phê bột canh), xóc đều tay để bí thấm gia vị và đậm vị hơn khi nấu.\n• Ướp thịt heo bằm: Cho 250g thịt heo bằm (phần nạc vai có dắt mỡ) vào bát, ướp cùng 1 thìa cà phê nước mắm và 1/2 thìa cà phê bột ngọt. Trộn đều rồi để yên khoảng 15 phút cho thịt ngấm gia vị.\n• Sơ chế hành khô, hành lá và mùi tàu: Bóc vỏ 4 củ hành khô, thái lát mỏng hoặc băm nhỏ tùy ý. Nhặt bỏ gốc úa của hành lá và mùi tàu, rửa sạch rồi thái rối.\n\nGhi chú nguyên liệu:\nBí đỏ (bí hồ lô): 1 trái (nặng khoảng 450g) (có thể kết hợp bí đỏ với tôm hoặc sườn thay cho thịt bằm).\nThịt heo bằm: 250 gram (nên chọn phần thịt nạc vai có cả nạc dắt một ít mỡ để thịt mềm ngọt, không bị khô).\nDầu ăn: 3 thìa canh (2 thìa canh dùng xào thịt + 1 thìa canh dùng xào bí đỏ).\nBột nêm: 2 thìa cà phê (1 thìa cà phê dùng ướp bí đỏ + 1 thìa cà phê dùng nêm canh).\nBột canh: 2 thìa cà phê (dùng nêm canh; hoặc dùng 1/2 thìa cà phê thay cho bột nêm ở bước ướp bí đỏ).\nNước mắm: 3 thìa cà phê (1 thìa cà phê dùng ướp thịt bằm + 2 thìa cà phê dùng nêm canh).\nBột ngọt: 1 thìa cà phê (1/2 thìa cà phê dùng ướp thịt bằm + 1/2 thìa cà phê dùng nêm canh).",
+                "media": [
+                    {
+                        "file": "media/mon_011/Buoc1.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Phi hành và xào riêng thịt bằm\n• Phi thơm hành khô: Bắc nồi lên bếp, cho vào 2 thìa canh dầu ăn. Khi dầu nóng, cho một nửa lượng hành khô đã băm vào phi thơm.\n• Xào chín thịt bằm trên lửa nhỏ: Trút phần thịt bằm đã ướp vào nồi đảo đều. Vì thịt bằm hạt nhỏ rất dễ dính vào đáy nồi nên điều chỉnh mức lửa nhỏ khi xào. Khi thịt vừa chín tới thì tắt bếp, trút thịt ra một bát riêng (việc xào riêng và cho thịt vào sau cùng giúp thịt giữ được độ mềm ngọt, tránh bị khô do nấu quá lâu từ đầu).",
+                "media": [
+                    {
+                        "file": "media/mon_011/Buoc2.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Xào sơ bí đỏ và nấu canh\n• Phi hành và xào săn bí đỏ: Tận dụng lại chiếc nồi vừa xào thịt, cho thêm 1 thìa canh dầu ăn và trút nốt phần hành khô còn lại vào phi thơm. Cho toàn bộ bí đỏ đã ướp vào nồi, đảo đều trên lửa lớn để miếng bí săn lại, giúp bí không bị bở nát khi nấu canh.\n• Đổ nước và ninh mềm bí đỏ: Rót vào nồi khoảng 1,2 – 1,5 lít nước lọc. Đun cho nước canh sôi lên thì hạ lửa về mức trung bình, đậy nắp và nấu trong khoảng 8 – 10 phút cho đến khi bí đỏ chín mềm.",
+                "media": [
+                    {
+                        "file": "media/mon_011/Buoc3.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Hoàn thiện nồi canh và thưởng thức\n• Cho thịt bằm và nêm gia vị: Khi bí đỏ đã chín mềm, cho toàn bộ bát thịt bằm đã xào vào nồi, đảo nhẹ đều tay. Nêm nếm lại gia vị cho vừa khẩu vị gồm: 1 thìa cà phê bột nêm, 2 thìa cà phê bột canh, 1/2 thìa cà phê bột ngọt và 2 thìa cà phê nước mắm để món canh dậy mùi thơm.\n• Thêm rau thơm và tắt bếp: Cuối cùng, thả toàn bộ hành lá và mùi tàu thái rối vào nồi, khuấy đều trong khoảng 5 – 6 giây cho rau dậy hương thơm thì tắt bếp ngay.\n• Trình bày và thưởng thức: Múc canh bí đỏ thịt bằm ra tô và thưởng thức ngay khi còn nóng cùng cơm trắng.",
+                "media": [
+                    {
+                        "file": "media/mon_011/Buoc4.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": 12,
+        "title": "Rau muống xào tỏi",
+        "description": "Rau Muống Xào Tỏi là món rau xào dân dã, quen thuộc trong bữa cơm gia đình nhưng được chế biến theo bí quyết riêng giúp thành phẩm xanh mướt, bóng đẹp và giòn ngon chuẩn vị như ngoài quán. Từng cọng rau muống căng mọng, chín tới mà vẫn giữ trọn độ giòn tươi sần sật, không bị thâm đen hay ra nhiều nước, hòa quyện cùng hương thơm nồng nàn của tỏi thái lát, vị cay nhẹ của ớt sừng và nước sốt xào béo nhẹ, đậm đà gia vị.",
+        "category": "VEGETABLE",
+        "difficulty": "Dễ",
+        "cooking_time": 45,
+        "servings": 3,
+        "servings_to": 4,
+        "cover": "media/mon_012/012_rau_muong_xao_toi.jpg",
+        "ingredients": [
+            {
+                "name": "Rau muống trắng",
+                "amount": 1.0,
+                "unit": "mớ"
+            },
+            {
+                "name": "Tỏi",
+                "amount": 1.0,
+                "unit": "củ"
+            },
+            {
+                "name": "Ớt sừng",
+                "amount": 1.0,
+                "unit": "(đến 2 trái)"
+            },
+            {
+                "name": "Nước mắm",
+                "amount": 1,
+                "unit": "muỗng"
+            },
+            {
+                "name": "Dầu hào",
+                "amount": 1,
+                "unit": "muỗng"
+            },
+            {
+                "name": "Đường",
+                "amount": 1,
+                "unit": "muỗng"
+            },
+            {
+                "name": "Bột ngọt",
+                "amount": 1,
+                "unit": "ít"
+            },
+            {
+                "name": "Hạt nêm",
+                "amount": 0.5,
+                "unit": "muỗng"
+            },
+            {
+                "name": "Nước lọc",
+                "amount": 2,
+                "unit": "muỗng (pha sốt)"
+            },
+            {
+                "name": "Dầu ăn",
+                "amount": 4,
+                "unit": "muỗng"
+            },
+            {
+                "name": "Muối",
+                "amount": 1,
+                "unit": "ít"
+            },
+            {
+                "name": "Nước đá",
+                "amount": 1,
+                "unit": "phần (ngâm rau)"
+            }
+        ],
+        "ingredient_media": [
+            {
+                "file": "media/mon_012/012_nguyen_lieu.png",
+                "type": "IMAGE"
+            }
+        ],
+        "steps": [
+            {
+                "instruction": "Sơ chế rau muống, tỏi và ớt\n• Ngâm rửa và nhặt rau muống: Pha một chút muối vào thau nước lạnh, cho rau muống vào ngâm khoảng 10 phút để làm sạch hoàn toàn, đồng thời nhặt bỏ hết các cọng già và lá sâu. Vớt rau ra rổ cho ráo nước.\n• Cắt khúc rau muống: Đặt rau lên thớt và cắt thành các đoạn dài khoảng 7 cm cho vừa ăn (lưu ý rửa và ngâm rau sạch trước rồi mới cắt khúc để giữ nguyên được chất dinh dưỡng của rau).\n• Thái lát tỏi và ớt: Bóc vỏ tỏi, thái thành từng lát mỏng (giữ nguyên lát thay vì băm nhuyễn để tỏi thơm và đẹp mắt hơn). Ớt sừng rửa sạch, thái lát chéo mỏng rồi bày chung ra đĩa cùng tỏi.\n\nGhi chú nguyên liệu:\nRau muống trắng: 1 mớ (nên chọn loại cọng không quá to, phần ngọn nhỏ và cứng).\nTỏi: 1 củ (món này dùng nhiều tỏi và thái lát nguyên miếng sẽ thơm ngon hơn).",
+                "media": [
+                    {
+                        "file": "media/mon_012/Buoc1.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Pha nước sốt xào và áo dầu cho rau\n• Pha hỗn hợp nước sốt: Cho vào chén lần lượt 1 muỗng nước mắm, 1 muỗng dầu hào, 1 muỗng đường, một chút bột ngọt, 1/2 muỗng hạt nêm và 2 muỗng nước lọc. Khuấy đều tay cho các gia vị hòa tan hoàn toàn (pha sẵn nước sốt trước khi xào giúp món ăn thấm đậm đà và đều vị hơn).\n• Trộn dầu ăn vào rau muống: Cho phần rau muống đã cắt khúc vào tô lớn, rưới vào 2 muỗng dầu ăn rồi trộn đều tay (đây là bí quyết giúp rau giữ nước, căng mọng, phần lá mềm hơn và giữ được màu xanh mướt khi trụng).",
+                "media": [
+                    {
+                        "file": "media/mon_012/Buoc2.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Trụng sơ rau muống và ngâm nước đá\n• Trụng rau qua nước muối sôi: Bắc nồi nước lên bếp, cho vào một chút muối và đun sôi sùng sục. Thả rau muống vào trụng sơ, đảo đều cho đến khi rau chuyển sang màu xanh tươi thì vớt ra ngay.\n• Ngâm nước đá lạnh: Chuyển ngay phần rau vừa trụng sang một tô lớn đựng nước đá lạnh, ngâm từ 30 phút trở lên cho đến khi đá tan hết để rau giữ được màu xanh mướt và đạt độ giòn tươi sần sật. Sau đó vớt rau ra rổ để thật ráo nước.",
+                "media": [
+                    {
+                        "file": "media/mon_012/Buoc3.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Xào rau muống với tỏi trên lửa lớn\n• Phi thơm một nửa lượng tỏi: Bắc chảo lên bếp, cho vào 2 muỗng dầu ăn. Khi dầu nóng, cho một nửa chỗ tỏi thái lát vào đảo đều cho đến khi tỏi dậy mùi thơm vàng.\n• Xào rau trên lửa lớn và rưới sốt: Trút toàn bộ rau muống đã ráo nước vào chảo, bật mức lửa lớn nhất và đảo nhanh tay để rau không bị ra nước, giữ được độ giòn và màu xanh đẹp mắt. Đảo đều một lúc rồi rưới vào chảo 3 muỗng nước sốt xào đã pha, tiếp tục đảo đều nhanh tay cho rau thấm gia vị.\n• Thêm tỏi ớt còn lại và tắt bếp: Cho hết chỗ tỏi thái lát còn lại cùng ớt cắt lát vào chảo, đảo thêm vài đũa rồi tắt bếp ngay (không để trên bếp quá lâu vì rau đã được trụng chín sơ trước đó).",
+                "media": [
+                    {
+                        "file": "media/mon_012/Buoc4.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Trình bày và thưởng thức\n• Bày đĩa và thưởng thức: Gắp rau muống xào tỏi ra đĩa, rưới thêm phần nước xào đậm đà lên trên và thưởng thức ngay khi còn nóng cùng cơm trắng.",
+                "media": [
+                    {
+                        "file": "media/mon_012/Buoc5.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": 13,
+        "title": "Bánh bột lọc lá chuối",
+        "description": "Bánh Bột Lọc Gói Lá Chuối là món bánh truyền thống đặc trưng của ẩm thực miền Trung, nổi bật với lớp vỏ bột năng dẻo dai, trong veo sau khi hấp chín, ôm trọn phần nhân tôm rim thịt ba chỉ đậm đà, béo ngậy và có màu đỏ cam bắt mắt từ dầu màu điều. Bánh được gói gọn gàng trong lá chuối xanh thơm dịu; khi thưởng thức chỉ cần bóc lớp lá, chan thêm mỡ hành xanh mướt và chấm cùng nước mắm ớt chua ngọt cay nhẹ để cảm nhận trọn vẹn hương vị hài hòa, hấp dẫn.",
+        "category": "STARCH",
+        "difficulty": "Trung bình",
+        "cooking_time": 55,
+        "servings": 4,
+        "servings_to": 5,
+        "cover": "media/mon_013/013_banh_bot_loc_goi_la-chuoi.jpg",
+        "ingredients": [
+            {
+                "name": "Tôm tươi (bóc vỏ, cắt khúc hạt lựu)",
+                "amount": 250.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Thịt ba chỉ (cắt hạt lựu nhỏ)",
+                "amount": 250.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Hành tím băm",
+                "amount": 30.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Tỏi băm",
+                "amount": 30.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Đường",
+                "amount": 2.0,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Nước mắm",
+                "amount": 2.0,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Hạt nêm",
+                "amount": 1.0,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Tiêu xay",
+                "amount": 1.0,
+                "unit": "ít (rắc ướp tôm và thịt)"
+            },
+            {
+                "name": "Ớt xắt nhỏ",
+                "amount": 5.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Dầu màu điều",
+                "amount": 2.0,
+                "unit": "muỗng canh"
+            },
+            {
+                "name": "Bột năng",
+                "amount": 500.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Muối",
+                "amount": 2.0,
+                "unit": "muỗng cà phê / tsp"
+            },
+            {
+                "name": "Nước lọc",
+                "amount": 750.0,
+                "unit": "ml"
+            },
+            {
+                "name": "Lá chuối tươi",
+                "amount": 1,
+                "unit": "phần"
+            },
+            {
+                "name": "Dầu ăn",
+                "amount": 1.0,
+                "unit": "chén nhỏ"
+            },
+            {
+                "name": "Ăn kèm & trang trí",
+                "amount": 1,
+                "unit": "phần"
+            }
+        ],
+        "ingredient_media": [],
+        "steps": [
+            {
+                "instruction": "Ướp nhân tôm và thịt ba chỉ\n• Ướp tôm: Cho 250g tôm đã sơ chế cắt khúc vào tô, lần lượt thêm 10g hành tím băm, 10g tỏi băm, 1 muỗng canh (tbsp) đường, 1 muỗng canh (tbsp) nước mắm, 1/2 muỗng canh (tbsp) hạt nêm và một ít tiêu xay, sau đó trộn đều cho tôm thấm gia vị.\n• Ướp thịt ba chỉ: Cho 250g thịt ba chỉ cắt hạt lựu vào một tô riêng, nêm tương tự gồm 10g hành tím băm, 10g tỏi băm, 1 muỗng canh (tbsp) đường, 1 muỗng canh (tbsp) nước mắm, 1/2 muỗng canh (tbsp) hạt nêm và một ít tiêu xay, trộn đều. Tiếp tục cho thêm 5g ớt xắt nhỏ vào tô thịt và trộn đều (nếu ăn được cay có thể thêm ớt để nhân có vị cay the ngon miệng hơn).\n\nGhi chú nguyên liệu:\nHành tím băm: 30 gram (10g ướp tôm + 10g ướp thịt + 10g phi thơm xào nhân).\nTỏi băm: 30 gram (10g ướp tôm + 10g ướp thịt + 10g phi thơm xào nhân).\nĐường: 2 muỗng canh / tbsp (1 tbsp ướp tôm + 1 tbsp ướp thịt).\nNước mắm: 2 muỗng canh / tbsp (1 tbsp ướp tôm + 1 tbsp ướp thịt).\nHạt nêm: 1 muỗng canh / tbsp (1/2 tbsp ướp tôm + 1/2 tbsp ướp thịt).\nỚt xắt nhỏ: 5 gram (ướp vào thịt; có thể gia giảm tùy khẩu vị ăn cay).\nDầu màu điều: 2 muỗng canh / tbsp (dùng xào nhân).\nLá chuối tươi: 1 phần (Rửa sạch, lau khô, cắt miếng chữ nhật vừa gói và tước dây lá để buộc).\nDầu ăn: 1 chén nhỏ (dùng phết lên mặt lá chuối để chống dính).\nĂn kèm & trang trí: 1 phần (Mỡ hành, rau ngò rí, nước mắm chua ngọt pha ớt cắt lát).",
+                "media": [
+                    {
+                        "file": "media/mon_013/Buoc1.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Xào nhân tôm thịt\n• Phi thơm hành tỏi: Bắc chảo lên bếp, cho vào 2 muỗng canh (tbsp) dầu màu điều. Khi dầu nóng, cho 10g hành tím băm và 10g tỏi băm vào phi thơm vàng.\n• Xào chín thịt và tôm: Trút tô thịt ba chỉ đã ướp vào chảo đảo săn trên lửa vừa cho đến khi thịt ra mỡ và chín tới. Tiếp theo, đổ tô tôm đã ướp vào xào chung, đảo đều tay cho đến khi tôm chuyển sang màu đỏ cam săn chắc và nước nhân rút sánh lại thì tắt bếp, múc nhân ra tô để nguội bớt.",
+                "media": [
+                    {
+                        "file": "media/mon_013/Buoc2.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Pha và khuấy lấy trùng bột năng\n• Hòa tan bột: Cho 500g bột năng vào nồi, thêm 2 muỗng cà phê (tsp) muối và đổ vào 750ml nước lọc, khuấy đều tay cho bột tan hoàn toàn không còn vón cục.\n• Tách riêng một phần bột sống: Múc 150ml hỗn hợp nước bột năng vừa khuấy ra một chén nhỏ để riêng.\n• Khuấy lấy trùng trên lửa nhỏ: Đặt nồi bột còn lại lên bếp, bật lửa nhỏ và khuấy đều tay liên tục cho đến khi bột đặc quánh lại, chuyển sang trạng thái dẻo mịn nửa sống nửa chín thì nhấc nồi xuống khỏi bếp.\n• Trộn phần bột sống để tạo độ mịn: Rót từ từ 150ml hỗn hợp bột sống đã để riêng vào nồi bột vừa khuấy nóng, tiếp tục khuấy và đánh đều tay cho đến khi khối bột hòa quyện thành hỗn hợp trắng mịn, dẻo mượt đồng nhất.",
+                "media": [
+                    {
+                        "file": "media/mon_013/Buoc3.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Gói bánh bằng lá chuối\n• Chuẩn bị lá chuối chống dính: Trải miếng lá chuối đã làm sạch lên thớt, dùng cọ phết một lớp dầu ăn mỏng lên bề mặt lá để bánh không bị dính sau khi hấp.\n• Cho bột và nhân: Múc một lượng bột vừa đủ đặt vào giữa miếng lá chuối, dùng muỗng dàn nhẹ cho bột trải đều thành hình bầu dục mỏng vừa. Gắp nhân tôm và thịt ba chỉ đặt vào chính giữa lớp bột.\n• Gói kín và buộc dây: Gấp hai mép lá chuối theo chiều dọc ôm kín lấy phần bột và nhân bên trong, vuốt nhẹ cho bánh thon gọn rồi gấp gập hai đầu lá chuối lại. Dùng sợi dây tước từ lá chuối buộc cố định quanh thân bánh cho chắc chắn. Lặp lại thao tác cho đến khi hết phần bột và nhân.",
+                "media": [
+                    {
+                        "file": "media/mon_013/Buoc4.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Hấp chín bánh và thưởng thức\n• Hấp bánh: Xếp các chiếc bánh đã gói vào xửng hấp, đặt lên nồi nước sôi và hấp trong 15 phút cho đến khi vỏ bánh chín trong suốt, thấy rõ phần nhân tôm thịt đỏ cam bên trong thì tắt bếp.\n• Trình bày và thưởng thức: Bóc bỏ lớp lá chuối, xếp bánh bột lọc ra đĩa có lót lá chuối tươi và trang trí thêm vài cọng ngò rí. Chan mỡ hành lên mặt bánh và thưởng thức nóng kèm chén nước mắm ớt chua ngọt.",
+                "media": [
+                    {
+                        "file": "media/mon_013/Buoc5.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": 14,
+        "title": "Xu xoa",
+        "description": "Xu Xoa là món chè/thạch giải nhiệt dân dã đặc trưng của miền Trung (Bình Định), thanh mát rượi và rất thích hợp thưởng thức trong những ngày thời tiết oi bức. Từng viên thạch xu xoa nấu từ rong chỉ vàng có màu vàng nhạt tự nhiên, kết cấu giòn mềm thanh nhẹ, không hề bị tanh nhờ được nấu cùng nước cốt chanh. Khi ăn, thạch được chan ngập nước đường thắng màu caramel sánh thơm nồng mùi gừng thái sợi, quyện cùng nước cốt dừa béo ngậy sánh mịn và rắc thêm đậu phộng rang bùi giòn.",
+        "category": "DESSERT",
+        "difficulty": "Dễ",
+        "cooking_time": 180,
+        "servings": 5,
+        "servings_to": 6,
+        "cover": "media/mon_014/014_xu_xoa.jpg",
+        "ingredients": [
+            {
+                "name": "Rong chỉ vàng khô (xuất xứ Hoài Nhơn, Bình Định)",
+                "amount": 100.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Nước lọc",
+                "amount": 2.0,
+                "unit": "lít"
+            },
+            {
+                "name": "Chanh tươi",
+                "amount": 0.5,
+                "unit": "trái"
+            },
+            {
+                "name": "Đường cát (đường vàng/nâu)",
+                "amount": 300.0,
+                "unit": "gram (4 – 5 vá canh)"
+            },
+            {
+                "name": "Nước lọc",
+                "amount": 500.0,
+                "unit": "ml"
+            },
+            {
+                "name": "Gừng tươi",
+                "amount": 1.0,
+                "unit": "củ nhỏ"
+            },
+            {
+                "name": "Nước cốt dừa",
+                "amount": 300.0,
+                "unit": "ml"
+            },
+            {
+                "name": "Bột bắp",
+                "amount": 10.0,
+                "unit": "(đến 15g)"
+            },
+            {
+                "name": "Đường",
+                "amount": 20.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Muối",
+                "amount": 1.0,
+                "unit": "xíu (khoảng 1 đầu muỗng)"
+            },
+            {
+                "name": "Đậu phộng rang chín (bóc vỏ, tách đôi)",
+                "amount": 1.0,
+                "unit": "đĩa nhỏ (khoảng 50 – 100g)"
+            },
+            {
+                "name": "Đá viên",
+                "amount": 1,
+                "unit": "phần"
+            }
+        ],
+        "ingredient_media": [],
+        "steps": [
+            {
+                "instruction": "Sơ chế và nấu thạch xu xoa\n• Rửa sạch rong chỉ vàng: Cân lấy 100g rong chỉ vàng khô, cho vào thau nước rửa thật sạch để loại bỏ hết cặn cát, vỏ ốc, vỏ sò nhỏ bám trên rong biển, sau đó vớt ra để ráo nước.\n• Nấu tan rong với nước và chanh: Cho toàn bộ rong chỉ vàng đã rửa sạch vào nồi lớn, đổ vào 2 lít nước lọc và bật bếp đun sôi trên lửa vừa. Khi nước bắt đầu sôi, vắt vào nồi 1/2 trái chanh tươi (giúp khử mùi tanh đặc trưng của rong biển và giúp thạch trong hơn). Tiếp tục nấu trên lửa vừa tổng cộng khoảng 45 – 50 phút cho đến khi các sợi rong chỉ vàng rã nhuyễn hoàn toàn.\n• Lọc lấy nước xu xoa và làm đông: Múc toàn bộ phần rong đã nấu rã đổ qua túi vải lọc (đặt trên rây và thau lớn), vắt kiệt lấy phần nước cốt xu xoa, loại bỏ bã. Hớt sạch bọt trên bề mặt để thạch mịn đẹp, để nước xu xoa nguội hoàn toàn cho đông lại rồi cho vào ngăn mát tủ lạnh khoảng 1 – 2 tiếng để thạch lạnh và giòn ngon hơn.\n\nGhi chú nguyên liệu:\nNước lọc: 2 lít (có thể dùng từ 2 – 2,5 lít nước).\nGừng tươi: 1 củ nhỏ (gọt vỏ, thái sợi mỏng và vài lát nhỏ).\nĐá viên: 1 phần (Tùy chọn nếu thích ăn lạnh nhiều).",
+                "media": [
+                    {
+                        "file": "media/mon_014/Buoc1.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Nấu nước đường gừng\n• Thắng đường màu caramel: Cho khoảng 4 – 5 vá đường (tương đương 300g) vào nồi, bật bếp đun và khuấy đều cho đường tan chảy và chuyển sang màu vàng nâu caramel đẹp mắt.\n• Nấu nước đường với gừng: Rót từ từ 500ml nước lọc vào nồi nước đường caramel, khuấy đều cho đường tan hoàn toàn và đun sôi. Khi nước đường sôi, cho gừng tươi đã thái sợi vào, hạ nhỏ lửa và nấu thêm khoảng 10 – 15 phút để gừng tiết hết mùi thơm ấm nồng rồi tắt bếp, để nguội.",
+                "media": [
+                    {
+                        "file": "media/mon_014/Buoc2.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Nấu nước cốt dừa sánh mịn\n• Hòa tan hỗn hợp cốt dừa: Cho vào nồi nhỏ 300ml nước cốt dừa, 10 – 15g bột bắp, 20g đường và một xíu muối (khoảng 1 đầu muỗng), khuấy đều cho bột bắp và đường tan hoàn toàn trong nước cốt dừa trước khi bật bếp.\n• Nấu sánh nước cốt dừa: Đặt nồi lên bếp nấu trên lửa nhỏ, dùng phới lồng khuấy đều tay liên tục cho đến khi nước cốt dừa sôi nhẹ, bột bắp chín tạo độ sánh mịn mượt thì tắt bếp, để nguội.",
+                "media": [
+                    {
+                        "file": "media/mon_014/Buoc3.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Cắt thạch, trình bày và thưởng thức\n• Cắt viên xu xoa: Lấy thau thạch xu xoa đã đông lạnh ra, dùng dao rạch thành các đường thẳng rồi dùng dao chấn lượn sóng cắt thành từng miếng vuông nhỏ vừa ăn để dễ thấm nước đường và nước cốt dừa.\n• Trình bày và thưởng thức: Múc xu xoa vào ly (khoảng 5 – 6 ly dung tích 400ml), chan nước đường gừng lên trên, rưới thêm nước cốt dừa sánh béo và rắc đậu phộng rang giòn lên mặt (có thể thêm đá viên nếu muốn ăn lạnh nhiều) rồi thưởng thức.",
+                "media": [
+                    {
+                        "file": "media/mon_014/Buoc4.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": 15,
+        "title": "Trà tắc",
+        "description": "Trà Tắc là thức uống giải nhiệt thanh mát lý tưởng cho những ngày nắng nóng, nổi bật với sắc vàng hổ phách trong trẻo, bắt mắt. Sự kết hợp hài hòa giữa hương thơm hoa lài thanh dịu của trà lài và vị đậm đà của hồng trà tạo nên nền cốt trà thơm ngào ngạt, hòa quyện cùng vị ngọt thanh của nước đường nấu chuẩn tỉ lệ 1:1 và vị chua thanh, thơm tinh dầu tự nhiên của nước cốt tắc tươi, điểm xuyết thêm vài lát tắc xanh vàng nổi trên lớp đá viên mát lạnh.",
+        "category": "BEVERAGE",
+        "difficulty": "Dễ",
+        "cooking_time": 35,
+        "servings": 15,
+        "servings_to": 16,
+        "cover": "media/mon_015/015_tra_tac.jpg",
+        "ingredients": [
+            {
+                "name": "Trà lài Lộc Phát",
+                "amount": 30.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Hồng trà Lộc Phát",
+                "amount": 30.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Nước sôi",
+                "amount": 2.0,
+                "unit": "lít"
+            },
+            {
+                "name": "Đường cát trắng",
+                "amount": 500.0,
+                "unit": "gram"
+            },
+            {
+                "name": "Nước lọc",
+                "amount": 500.0,
+                "unit": "ml"
+            },
+            {
+                "name": "Muối",
+                "amount": 0.2,
+                "unit": "muỗng cà phê"
+            },
+            {
+                "name": "Tắc tươi (quất)",
+                "amount": 300,
+                "unit": "gram (300–400g)"
+            },
+            {
+                "name": "Đá viên",
+                "amount": 1,
+                "unit": "phần (Lượng vừa đủ cho đầy ly)"
+            }
+        ],
+        "ingredient_media": [],
+        "steps": [
+            {
+                "instruction": "Ủ cốt trà\n• Trộn trà và hãm nước sôi: Cho toàn bộ 30g hồng trà và 30g trà lài vào chung một thau hoặc bình lớn, sau đó rót hết 2 lít nước vừa nấu sôi vào.\n• Ủ đúng thời gian và lọc bã: Đậy kín nắp và ủ trà trong đúng 10 phút (lưu ý không ủ quá lâu để tránh trà bị đắng chát). Mở nắp, lọc toàn bộ nước trà qua rây để loại bỏ xác trà, thu lấy phần nước cốt trà màu hổ phách trong đẹp và để cho thật nguội trước khi pha.\n\nGhi chú nguyên liệu:\nNước lọc: 500 ml (nấu theo tỉ lệ 1 đường : 1 nước).\nTắc tươi (quất): 1 phần (Vài chục trái (khoảng 300 – 400g để vắt lấy nước cốt và cắt lát trang trí; mỗi ly 1 lít dùng 30ml nước cốt tắc)).",
+                "media": [
+                    {
+                        "file": "media/mon_015/Buoc1.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Nấu nước đường\n• Cho nguyên liệu vào nồi: Trong lúc chờ trà nguội, cho 500g đường, 1/5 muỗng cà phê muối và 500ml nước lọc vào nồi (theo tỉ lệ 1:1).\n• Nấu tan đường và để nguội: Bắc nồi lên bếp đun, dùng vá khuấy đều liên tục để đường tan hết và không bị cháy khét dưới đáy nồi. Khi nước đường sôi bùng lên và đường vừa tan hoàn toàn thì tắt bếp ngay (không cần nấu quá lâu), để nước đường nguội hẳn.",
+                "media": [
+                    {
+                        "file": "media/mon_015/Buoc2.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Vắt nước cốt tắc\n• Cắt đôi và lọc lấy nước cốt: Rửa sạch tắc tươi, dùng dao cắt đôi từng trái (giữ lại vài trái cắt lát mỏng để trang trí). Vắt tắc trực tiếp qua rây lọc vào tô để giữ lại phần hạt, chỉ thu lấy phần nước cốt tắc nguyên chất thơm dịu.",
+                "media": [
+                    {
+                        "file": "media/mon_015/Buoc3.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            },
+            {
+                "instruction": "Pha chế trà tắc và thưởng thức\n• Pha tỉ lệ chuẩn cho ly 1 lít: Chuẩn bị ly lớn dung tích 1 lít (có thể gia giảm định lượng nếu dùng ly 700ml hoặc 800ml), lần lượt rót vào ly: 120ml nước cốt trà đã nguội, 150ml nước đường nguội và 30ml nước cốt tắc (có thể điều chỉnh tăng giảm lượng nước cốt tắc tùy theo sở thích chua nhiều hay ít).\n• Khuấy đều, thêm đá và trang trí: Dùng muỗng khuấy thật đều hỗn hợp (hoặc cho vào bình lắc đều tay), sau đó xúc đá viên cho đầy ly. Đặt thêm vài lát tắc tươi cắt mỏng vào trong và lên bề mặt ly cho đẹp mắt rồi thưởng thức lạnh.",
+                "media": [
+                    {
+                        "file": "media/mon_015/Buoc4.mp4",
+                        "type": "VIDEO"
+                    }
+                ]
+            }
+        ]
+    }
+]

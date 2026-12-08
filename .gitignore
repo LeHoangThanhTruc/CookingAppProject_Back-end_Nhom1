@@ -50,7 +50,7 @@ coverage.xml
 *.lcov
 .hypothesis/
 .pytest_cache/
-cover/
+/cover/
 
 # Translations
 *.mo
@@ -205,11 +205,26 @@ cython_debug/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
-# Runtime configuration and user uploads
-/uploads/
+# ==========================================
+# Cooking App - Runtime and temporary files
+# ==========================================
+
+# SQLite temporary files
 *.db-journal
-database.db
-*.db
+*.db-wal
+*.db-shm
+
+# Database backups
+database_backup_*.db
+database.db.backup-*
+seed_*.db
+
+# Temporary upload files
+/uploads/posts/_pending/
+/uploads_pending/
+
+# Cleanup backups
+cooking_backup_*/
 
 # Ruff stuff:
 .ruff_cache/

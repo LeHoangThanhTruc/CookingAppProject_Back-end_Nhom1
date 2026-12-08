@@ -13,13 +13,15 @@ from pydantic import BaseModel, ConfigDict, field_validator
 
 from database import get_db
 from security import get_current_user_id
+from services.contact_details import clean_phone, phone_identity
 
 
 router = APIRouter()
 
 MAX_AVATAR_BYTES = 5 * 1024 * 1024
 MAX_AVATAR_PIXELS = 20_000_000
-PHONE_PATTERN = re.compile(r"^\+?\d{8,15}$")
+PHONE_PATTERN = re.compile(r"^\+?[0-9]{8,15}$")
+USERNAME_PATTERN = re.compile(r"^[A-Za-z0-9_.]{3,50}$")
 ALLOWED_IMAGE_TYPES = {
     "image/jpeg": ("JPEG", ".jpg"),
     "image/jpg": ("JPEG", ".jpg"),
@@ -36,12 +38,14 @@ class ProfileResponse(BaseModel):
     phone_number: Optional[str] = None
     bio: Optional[str] = None
     avatar_url: Optional[str] = None
+    newsletter_opt_in: bool = False
 
 
 class UpdateMyProfileRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     full_name: Optional[str] = None
+    username: Optional[str] = None
     phone_number: Optional[str] = None
     bio: Optional[str] = None
 
@@ -53,8 +57,20 @@ class UpdateMyProfileRequest(BaseModel):
         normalized = value.strip()
         if not normalized:
             raise ValueError("Họ và tên không được để trống")
-        if len(normalized) > 100:
-            raise ValueError("Họ và tên không được vượt quá 100 ký tự")
+        if not 3 <= len(normalized) <= 30:
+            raise ValueError("Tên hiển thị phải từ 3 đến 30 ký tự")
+        return normalized
+
+    @field_validator("username")
+    @classmethod
+    def validate_username(cls, value: Optional[str]) -> str:
+        if value is None:
+            raise ValueError("Tên hiển thị không được để trống")
+        normalized = value.strip()
+        if not USERNAME_PATTERN.fullmatch(normalized):
+            raise ValueError("Tên hiển thị phải dài 3-50 ký tự, chỉ gồm chữ không dấu, số, dấu gạch dưới và dấu chấm")
+        if PHONE_PATTERN.fullmatch(normalized):
+            raise ValueError("Tên hiển thị không được chỉ gồm số (dễ nhầm với số điện thoại)")
         return normalized
 
     @field_validator("phone_number")
@@ -62,7 +78,7 @@ class UpdateMyProfileRequest(BaseModel):
     def validate_phone_number(cls, value: Optional[str]) -> Optional[str]:
         if value is None:
             return None
-        normalized = value.strip()
+        normalized = clean_phone(value)
         if not normalized:
             return None
         if not PHONE_PATTERN.fullmatch(normalized):
@@ -98,7 +114,7 @@ class FriendRequest(BaseModel):
 def _fetch_profile(connection: sqlite3.Connection, user_id: int) -> sqlite3.Row:
     row = connection.execute(
         """
-        SELECT id, username, email, full_name, phone_number, bio, avatar_url
+        SELECT id, username, email, full_name, phone_number, bio, avatar_url, newsletter_opt_in
         FROM users
         WHERE id = ?
         """,
@@ -200,7 +216,21 @@ def update_my_profile(
 
     connection = get_db()
     try:
+        connection.execute("BEGIN IMMEDIATE")
         _fetch_profile(connection, user_id)
+        phone = updates.get("phone_number")
+        if phone:
+            wanted = phone_identity(phone)
+            existing = connection.execute(
+                "SELECT phone_number FROM users WHERE id<>? AND phone_number IS NOT NULL", (user_id,)
+            ).fetchall()
+            if any(phone_identity(row["phone_number"]) == wanted for row in existing):
+                raise HTTPException(409, "Số điện thoại đã được sử dụng")
+        new_username = updates.get("username")
+        if new_username and connection.execute(
+            "SELECT 1 FROM users WHERE id<>? AND lower(username)=?", (user_id, new_username.lower())
+        ).fetchone():
+            raise HTTPException(409, "Tên hiển thị đã được sử dụng")
         assignments = ", ".join(f"{field} = ?" for field in updates)
         values = [*updates.values(), user_id]
         connection.execute(

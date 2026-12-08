@@ -11,6 +11,7 @@
     {"key": "schedule_id", "value": ""}
   ],
   "event": [
+    {"listen": "prerequest", "script": {"exec": ["const start = new Date(Date.now() + 86400000);", "pm.collectionVariables.set('schedule_start', start.toISOString());", "pm.collectionVariables.set('schedule_end', new Date(start.getTime() + 3600000).toISOString());"]}},
     {
       "listen": "test",
       "script": {
@@ -129,7 +130,7 @@
         "method": "POST",
         "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{access_token}}", "type": "string"}]},
         "header": [{"key": "Content-Type", "value": "application/json"}],
-        "body": {"mode": "raw", "raw": "{\"recipe_id\":{{recipe_id}},\"scheduled_for\":\"2026-11-11T18:00:00\",\"note\":\"Postman\"}"},
+        "body": {"mode": "raw", "raw": "{\"recipe_id\":{{recipe_id}},\"scheduled_for\":\"{{schedule_start}}\",\"ends_at\":\"{{schedule_end}}\",\"meal\":\"LUNCH\",\"note\":\"Postman\"}"},
         "url": "{{base_url}}/api/schedules"
       }
     },

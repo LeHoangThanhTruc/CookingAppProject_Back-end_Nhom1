@@ -5,6 +5,7 @@ import os
 import re
 import secrets
 import smtplib
+import sys
 import sqlite3
 import urllib.error
 import urllib.parse
@@ -20,6 +21,7 @@ from pydantic import BaseModel
 
 from database import get_db
 from security import get_current_user_id
+from services.contact_details import clean_phone, phone_identity
 
 # Đọc file .env (JWT_SECRET_KEY, JWT_EXPIRE_MINUTES...) ngay khi module này được import
 load_dotenv()
@@ -28,7 +30,7 @@ router = APIRouter()
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 USERNAME_RE = re.compile(r"^[A-Za-z0-9_.]{3,50}$")
-PHONE_RE = re.compile(r"^\+?\d{9,15}$")  # sau khi bỏ khoảng trắng, dấu chấm, gạch ngang, ngoặc
+PHONE_RE = re.compile(r"^\+?[0-9]{8,15}$")  # sau khi bỏ khoảng trắng, dấu chấm, gạch ngang, ngoặc
 PASSWORD_ITERATIONS = 600_000
 SUPPORTED_OAUTH_PROVIDERS = {"GOOGLE", "FACEBOOK"}
 OTP_TTL_MINUTES = 10          # Mã OTP có hiệu lực 10 phút
@@ -46,8 +48,14 @@ class RegisterRequest(BaseModel):
     phone_number: Optional[str] = None
 
 class LoginRequest(BaseModel):
-    email: str  # Nhận cả email lẫn username
+    # Chỉ chấp nhận username hoặc email; số điện thoại là thông tin liên hệ.
+    # email giữ lại để tương thích với phiên bản Android cũ
+    identifier: Optional[str] = None
+    email: Optional[str] = None
     password: str
+
+    def get_identifier(self) -> str:
+        return (self.identifier or self.email or "").strip()
 
 class OAuthLoginRequest(BaseModel):
     provider: str  # GOOGLE hoặc FACEBOOK
@@ -152,14 +160,17 @@ def register(data: RegisterRequest):
         raise _bad_request("Mật khẩu phải dài từ 8 đến 128 ký tự")
 
     full_name = data.full_name.strip() if data.full_name else None
+    if full_name is not None and not 3 <= len(full_name) <= 30:
+        raise _bad_request("Tên hiển thị phải từ 3 đến 30 ký tự")
     phone_number = None
     if data.phone_number and data.phone_number.strip():
-        phone_number = re.sub(r"[\s.\-()]", "", data.phone_number)
+        phone_number = clean_phone(data.phone_number)
         if not PHONE_RE.match(phone_number):
             raise _bad_request("Số điện thoại không hợp lệ")
 
     conn = get_db()
     try:
+        conn.execute("BEGIN IMMEDIATE")
         if conn.execute("SELECT 1 FROM users WHERE email = ?", (email,)).fetchone():
             raise HTTPException(status.HTTP_409_CONFLICT, "Email đã được sử dụng")
         if phone_number is not None:
@@ -190,59 +201,107 @@ def register(data: RegisterRequest):
         conn.close()
 
 
-def _find_user_for_login(conn: sqlite3.Connection, identifier: str) -> Optional[sqlite3.Row]:
-    """Tìm tài khoản theo email, tên tài khoản (không phân biệt hoa thường) hoặc số điện thoại."""
-    identifier = identifier.strip()
+def _find_user_for_login(
+    conn: sqlite3.Connection,
+    identifier: str
+) -> Optional[sqlite3.Row]:
+    """Tìm tài khoản bằng email hoặc username, không đăng nhập bằng số liên hệ."""
+
+    identifier = (identifier or "").strip()
+
     if not identifier:
         return None
+
+    # 1. Đăng nhập bằng email
     if "@" in identifier:
         return conn.execute(
-            "SELECT * FROM users WHERE email = ?", (identifier.lower(),)
+            """
+            SELECT *
+            FROM users
+            WHERE lower(email) = lower(?)
+            LIMIT 1
+            """,
+            (identifier,)
         ).fetchone()
 
+    # 2. Đăng nhập bằng username
     row = conn.execute(
-        "SELECT * FROM users WHERE lower(username) = ?", (identifier.lower(),)
+        """
+        SELECT *
+        FROM users
+        WHERE lower(username) = lower(?)
+        LIMIT 1
+        """,
+        (identifier,)
     ).fetchone()
+
     if row is not None:
         return row
 
-    cleaned = re.sub(r"[\s.\-()]", "", identifier)
-    if PHONE_RE.match(cleaned):
-        wanted = _normalize_phone(cleaned)
-        rows = conn.execute("SELECT * FROM users WHERE phone_number IS NOT NULL").fetchall()
-        matches = [item for item in rows if _normalize_phone(item["phone_number"]) == wanted]
-        if len(matches) == 1:  # số điện thoại dùng chung cho nhiều tài khoản thì không đăng nhập bằng số được
-            return matches[0]
     return None
 
 
 @router.post("/login")
 def login(data: LoginRequest):
-    identifier = data.email.strip()
+
+    identifier = data.get_identifier()
+
     invalid = HTTPException(
-        status.HTTP_401_UNAUTHORIZED, "Tài khoản hoặc mật khẩu không đúng"
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Tài khoản hoặc mật khẩu không đúng"
     )
 
+    if not identifier or not data.password:
+        raise invalid
+
     conn = get_db()
+
     try:
-        row = _find_user_for_login(conn, identifier)
+        user = _find_user_for_login(conn, identifier)
 
-        # Tài khoản đăng ký bằng Google/Facebook không có password_hash nên không đăng nhập bằng mật khẩu
-        if row is None or not row["password_hash"]:
-            raise invalid
-        if not verify_password(data.password, row["password_hash"]):
+        # Không cho đăng nhập bằng mật khẩu với tài khoản OAuth
+        if user is None or not user["password_hash"]:
             raise invalid
 
-        conn.execute("UPDATE users SET last_login_at = CURRENT_TIMESTAMP WHERE id = ?", (row["id"],))
+        # Kiểm tra mật khẩu
+        if not verify_password(
+            data.password,
+            user["password_hash"]
+        ):
+            raise invalid
+
+        # Cập nhật thời gian đăng nhập
+        conn.execute(
+            """
+            UPDATE users
+            SET last_login_at = CURRENT_TIMESTAMP
+            WHERE id = ?
+            """,
+            (user["id"],)
+        )
+
         conn.commit()
-        return _token_response(row)
+
+        # Trả JWT và thông tin người dùng
+        return _token_response(user)
+
     finally:
         conn.close()
 
 
 def _log_auth(message: str) -> None:
     """In lý do từ chối ra terminal của server để dễ tìm lỗi; KHÔNG gửi cho client và không in token."""
-    print(f"[AUTH] {message}", flush=True)
+    text = f"[AUTH] {message}"
+    try:
+        print(text, flush=True)
+    except UnicodeEncodeError:
+        # Console encoding must not turn an authentication response into HTTP 500.
+        try:
+            print(text.encode("ascii", "backslashreplace").decode("ascii"), flush=True)
+        except (OSError, ValueError):
+            pass
+    except (OSError, ValueError):
+        pass
 
 
 def _http_get_json(url: str) -> dict:
@@ -268,10 +327,10 @@ def _verify_google_token(id_token: str) -> dict:
             + urllib.parse.urlencode({"id_token": id_token})
         )
     except urllib.error.HTTPError as exc:
-        _log_auth(f"Google từ chối ID token (HTTP {exc.code}): {exc.read().decode('utf-8', 'ignore')[:200]}")
+        _log_auth(f"Google từ chối ID token (HTTP {exc.code})")
         raise invalid
     except Exception as exc:
-        _log_auth(f"Không gọi được Google tokeninfo: {exc!r}")
+        _log_auth(f"Không gọi được Google tokeninfo: {type(exc).__name__}")
         raise invalid
 
     if info.get("aud") not in allowed:
@@ -498,13 +557,7 @@ def _hash_otp(user_id: int, otp: str) -> str:
 
 
 def _normalize_phone(value: Optional[str]) -> str:
-    """Chuẩn hóa số điện thoại để so khớp: bỏ khoảng trắng/dấu, đổi +84 hoặc 84 thành 0."""
-    digits = re.sub(r"[\s.\-()]", "", value or "")
-    if digits.startswith("+84"):
-        digits = "0" + digits[3:]
-    elif digits.startswith("84") and len(digits) == 11:
-        digits = "0" + digits[2:]
-    return digits
+    return phone_identity(value or "")
 
 
 def _find_user_for_reset(conn: sqlite3.Connection, email: str) -> Optional[sqlite3.Row]:
@@ -518,14 +571,16 @@ def _find_user_for_reset(conn: sqlite3.Connection, email: str) -> Optional[sqlit
 def _dev_note(message: str) -> None:
     """Chế độ dev (chưa cấu hình SMTP): in lý do ra terminal của server, KHÔNG gửi cho client."""
     if not os.getenv("SMTP_HOST"):
-        print(f"[DEV] {message}", flush=True)
+        _log_auth(message)
 
 
-def _deliver_otp(email: str, otp: str) -> None:
-    """Gửi OTP qua email (SMTP). Chưa cấu hình SMTP thì in mã ra terminal của server (chế độ dev)."""
+def _deliver_otp(email: str, otp: str, purpose: str = "password_reset") -> None:
+    """Gửi OTP qua SMTP; không ghi mã xác thực hoặc thông tin đăng nhập vào log."""
     host = os.getenv("SMTP_HOST")
     if not host:
-        print(f"[DEV] Mã OTP đặt lại mật khẩu của {email}: {otp}", flush=True)
+        if purpose == "email_change":
+            raise HTTPException(503, "Chưa cấu hình dịch vụ gửi email")
+        _log_auth("SMTP chưa được cấu hình; không thể gửi email OTP")
         return
     try:
         port = int(os.getenv("SMTP_PORT", "587"))
@@ -533,7 +588,7 @@ def _deliver_otp(email: str, otp: str) -> None:
         password = os.getenv("SMTP_PASSWORD")
 
         message = EmailMessage()
-        message["Subject"] = "Mã xác thực đặt lại mật khẩu Cooking App"
+        message["Subject"] = "Mã xác minh đổi email Cooking App" if purpose == "email_change" else "Mã xác thực đặt lại mật khẩu Cooking App"
         message["From"] = os.getenv("SMTP_FROM", user or "no-reply@cookingapp.local")
         message["To"] = email
         message.set_content(
@@ -550,7 +605,9 @@ def _deliver_otp(email: str, otp: str) -> None:
                 smtp.login(user, password or "")
             smtp.send_message(message)
     except Exception as exc:  # Không để lỗi gửi mail lộ ra cho client
-        print(f"[AUTH] Gửi email OTP thất bại: {exc}", flush=True)
+        _log_auth(f"Gửi email OTP thất bại: {type(exc).__name__}")
+        if purpose == "email_change":
+            raise HTTPException(503, "Không gửi được email. Vui lòng thử lại") from None
 
 
 def _create_reset_token(user_id: int, reset_id: int) -> str:
@@ -739,21 +796,7 @@ def change_email(
     data: ChangeEmailRequest,
     current_user_id: int = Depends(get_current_user_id),
 ):
-    new_email = data.new_email.strip().lower()
-    if not EMAIL_RE.fullmatch(new_email):
-        raise _bad_request("Email mới không hợp lệ")
-    conn = get_db()
-    try:
-        row = conn.execute("SELECT password_hash FROM users WHERE id=?", (current_user_id,)).fetchone()
-        if row is None or not row["password_hash"] or not verify_password(data.current_password, row["password_hash"]):
-            raise _bad_request("Mật khẩu hiện tại không đúng")
-        if conn.execute("SELECT 1 FROM users WHERE email=? AND id<>?", (new_email, current_user_id)).fetchone():
-            raise HTTPException(status.HTTP_409_CONFLICT, "Email đã được sử dụng")
-        conn.execute("UPDATE users SET email=? WHERE id=?", (new_email, current_user_id))
-        conn.commit()
-        return {"status": "success", "message": "Đổi email thành công"}
-    finally:
-        conn.close()
+    raise HTTPException(410, "Đổi email cần xác minh OTP tại /api/auth/email-change")
 
 
 class VerifyCurrentPasswordRequest(BaseModel):
