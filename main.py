@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from database import init_db
 from features import catalog_recipes, catalog_interactions, catalog_activities, catalog_schedules
 from features import search
-
+from features import ai_assistant
 # Import các APIRouter từ thư mục features
 from features import cooking_schedules, email_change, auth, main_screen, recipes, social, user_profile,social_personal_profile
 
@@ -68,7 +68,11 @@ app.include_router(catalog_interactions.router, prefix="/api/catalog", tags=["Ca
 
 app.include_router(catalog_activities.router, prefix="/api/catalog")
 app.include_router(catalog_schedules.router, prefix="/api/catalog")
-
+app.include_router(
+    ai_assistant.router,
+    prefix="/api/ai",
+    tags=["Panda AI"]
+)
 @app.get("/", tags=["Root"])
 def root():
     return {

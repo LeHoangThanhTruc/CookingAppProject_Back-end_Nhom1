@@ -2313,7 +2313,4 @@ def get_user_profile(user_id: int, current_user_id: int = Depends(get_current_us
         raise HTTPException(status_code=500, detail="Không thể tải hồ sơ người dùng")
     finally:
         conn.close()
-#Thuật toán học bài viết theo sơở thích của người dùng (Dựa vào số lượt like, comment, share, thời gian đăng bài) sẽ được triển khai trong các phiên bản sau.
-#Sự khác biệt giữa Quyền xem (privacy) và thuật toàn phân phối (Feed Algorithm) sẽ được triển khai trong các phiên bản sau.
-# Khi share bài viết cho bạn bè cần kiểm tra người đó có phải bạn bè hay không
 

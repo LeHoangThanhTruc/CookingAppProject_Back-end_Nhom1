@@ -19,7 +19,7 @@ import logging
 
 from database import get_db
 from security import get_current_user_id
-from .main_screen import get_main_feed
+from .main_screen import get_main_feed, get_vietnam_time
 
 
 router = APIRouter()
@@ -889,13 +889,15 @@ def create_personal_recipe(
                 user_id,
                 post_type,
                 caption,
-                privacy
+                privacy,
+                created_at
             )
-            VALUES (?, 'RECIPE', ?, ?)
+            VALUES (?, 'RECIPE', ?, ?, ?)
         """, (
             current_user_id,
             data.description,
-            data.privacy
+            data.privacy,
+            get_vietnam_time()
         ))
 
         post_id = cursor.lastrowid
