@@ -5,3 +5,4 @@ Pillow>=11,<13
 python-multipart>=0.0.20,<1.0
 python-dotenv>=1.0,<2.0
 itsdangerous>=2.2,<3.0
+google-genai

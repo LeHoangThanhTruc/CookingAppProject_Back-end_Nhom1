@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from database import get_db
 from security import get_current_user_id, optional_user_id
-
+from .main_screen import get_vietnam_time
 router = APIRouter()
 MAX_RECIPE_IMAGE_BYTES = 8 * 1024 * 1024
 RECIPE_IMAGE_TYPES = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp"}
@@ -159,8 +159,22 @@ def create_recipe(data: RecipeInput, user_id: int = Depends(get_current_user_id)
     connection = get_db()
     try:
         cursor = connection.execute(
-            "INSERT INTO posts(user_id, post_type, caption, privacy) VALUES(?, 'RECIPE', ?, ?)",
-            (user_id, data.caption, data.privacy),
+            """
+            INSERT INTO posts (
+                user_id,
+                post_type,
+                caption,
+                privacy,
+                created_at
+            )
+            VALUES (?, 'RECIPE', ?, ?, ?)
+            """,
+            (
+                user_id,
+                data.caption,
+                data.privacy,
+                get_vietnam_time()
+            ),
         )
         recipe_id = cursor.lastrowid
         connection.execute(
